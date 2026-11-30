@@ -39,7 +39,7 @@
       <p>
         GoGuardian is a monitoring and filtering extension installed on millions of school-issued
         Chromebooks and student Chrome profiles. This independent guide explains in plain English
-        what it actually watches, what teachers can do remotely, and what myths are false.
+        what it actually watches, what teachers can do remotely, and where sensitive data like form inputs or camera previews can be captured.
       </p>
       <p id="mode-hint" class="muted" style="margin-top:0.55rem;font-size:0.86rem;">
         Simple view active: plain-English summary for parents and students. Switch to Advanced for code-level proof.
@@ -161,17 +161,25 @@
         </article>
 
         <article class="parent-item">
-          <h3>6. What it does NOT do (clearing up myths)</h3>
+          <h3>6. Form inputs &amp; passwords can be sent to ML classifiers</h3>
           <p>
-            GoGuardian is <strong>not</strong> a global password keylogger: it does not read what
-            you type into standard <code>password</code> boxes on normal login pages, and it does
-            not secretly turn on the webcam without a video call. (Visible unmasked passwords in a
-            screenshot, or secrets pasted into an AI chatbot, would still be captured.)
+            While GoGuardian does <strong>not</strong> run a live keystroke-by-keystroke keylogger
+            (and does <strong>not</strong> secretly turn on the webcam), its page-content extractor
+            reads <code>.value</code> from <strong>every visible <code>&lt;input&gt;</code> and
+            <code>&lt;textarea&gt;</code></strong> on webpages <strong>without filtering out
+            <code>type="password"</code></strong>. If a password is autofilled or present when a
+            page finishes loading, a tab is switched, or the page DOM updates (such as a strength
+            meter or validation message), its lowercased value (unless digits-only) is included in
+            payloads sent to GoGuardian's Beacon and Smart Alerts classifiers—unless the site is
+            allowlisted or monitoring is disabled.
           </p>
           <p class="tech-note advanced-only">
-            <code>1.js</code> and <code>11.js</code> inspect visible <code>innerText</code>/metadata
-            rather than <code>input.value</code>; <code>19.js</code> is scoped in
-            <code>manifest.json</code> strictly to 7 AI/search origins.
+            <code>goguardian-1.js</code> collects <code>this.inputValue = ci(t.input, !0, "value")</code>
+            and <code>this.textareaValue = ci(t.textarea, !0, "value")</code> with no
+            <code>type !== "password"</code> filter, and <code>background.js</code> forwards
+            <code>domContent.form.inputValues</code> to <code>BeaconPredict</code> and
+            <code>inputValue</code>/<code>textareaValue</code> to <code>SmartAlertsPredict</code>
+            (<code>GoX3Predictor</code>).
           </p>
         </article>
       </div>
@@ -181,7 +189,7 @@
       <h2>Questions Parents Can Ask Their School District</h2>
       <ul class="tight">
         <li><strong>After-hours &amp; weekend rules:</strong> Are school-hours and school-IP scheduling limits enabled, or is monitoring running 24/7 at home?</li>
-        <li><strong>Data retention:</strong> How long are captured screenshots, browsing logs, and AI chatbot prompts stored, and when are they deleted?</li>
+        <li><strong>Data retention:</strong> How long are captured screenshots, browsing logs, AI chatbot prompts, and form/input values sent to Beacon &amp; Smart Alerts classifiers stored, and when are they deleted?</li>
         <li><strong>Who has access:</strong> Which staff members can view live student screens, receive safety/Smart Alerts, or inspect saved snapshots?</li>
         <li><strong>Personal home devices:</strong> If a student signs into Chrome with a school Google account on a family-owned PC or Mac, does the district restrict monitoring to managed Chromebooks only?</li>
         <li><strong>Transparency to families:</strong> Are parents and students notified in writing about Google Docs scanning, AI prompt logging, and live screen capture?</li>

@@ -134,16 +134,18 @@ window._docs_annotate_canvas_by_ext = "&lt;extension-id&gt;";</pre>
     </section>
 
     <section class="card">
-      <h2>5. Password &amp; Form Input Clarification <span class="badge green">Not a Global Keylogger</span></h2>
+      <h2>5. Form Inputs &amp; Password Fields <span class="badge red">No type="password" Filter</span></h2>
       <p class="muted">
-        Static analysis confirms GoGuardian does <strong>not</strong> attach a global keylogger or
-        read <code>&lt;input type="password"&gt;</code> values on general websites:
+        GoGuardian does not run a live keystroke-by-keystroke keylogger on general sites,
+        <strong>but <code>goguardian-1.js</code> does read visible <code>&lt;input&gt;</code> and
+        <code>&lt;textarea&gt;</code> values without excluding <code>type="password"</code>:</strong>
       </p>
       <ul class="tight">
-        <li><code>goguardian-1.js</code> counts form elements (<code>formCount</code>) and reads visible <code>innerText</code>—not <code>.value</code> of password or text inputs.</li>
-        <li><code>goguardian-11.js</code> reads visible body text and metadata—not form field values.</li>
-        <li><code>goguardian-19.js</code> only runs on the 7 AI/search origins listed in <code>manifest.json</code> (and exits on Google Search unless <code>udm=50</code>).</li>
-        <li><strong>Two practical edge cases:</strong> (1) Clicking "Show password" while a periodic screenshot is captured via <code>captureVisibleTab</code> would capture the visible pixels, and (2) typing or pasting a secret directly into a supported AI chatbot prompt box would be captured by <code>19.js</code>/<code>22.js</code>.</li>
+        <li><strong><code>goguardian-1.js</code> (<code>class ai</code>):</strong> Collects <code>this.inputValue = ci(document.getElementsByTagName("input"), true, "value")</code> and <code>this.textareaValue = ci(document.getElementsByTagName("textarea"), true, "value")</code>. <code>ci()</code> only checks whether the element has a visible layout box (<code>offsetWidth || offsetHeight || getClientRects().length</code>), and <code>di()</code> drops whitespace-only or pure-digit (<code>0-9</code>) strings while lowercasing everything else. <strong>It never checks <code>input.type !== "password"</code>.</strong></li>
+        <li><strong>Where those values are sent (<code>background.js</code>):</strong> <code>BeaconPredict</code> (<code>beacon-fullpage-predictor.goguardian.com</code>) attaches <code>domContent: { form: { inputValues: content.inputValue } }</code> when Beacon is active and not paused/skipped, and <code>SmartAlertsPredict</code> (<code>prod-go-x3-predictor.goguardian.com</code>) includes both <code>inputValue</code> and <code>textareaValue</code> inside <code>domContent.elements</code> (unless the URL matches <code>smartAlertsSettings.allowlistV2</code> or monitoring/filtering are both off).</li>
+        <li><strong>When extraction triggers:</strong> Typing alone does not fire <code>MutationObserver</code> (so it is not a live keylogger), <strong>but</strong> autofilled credentials or any password present during load completion, tab activation, or a DOM mutation (e.g., password-strength meters, inline validation, or submit button toggles) <strong>are</strong> read and transmitted.</li>
+        <li><strong>Other scripts:</strong> <code>goguardian-11.js</code> reads visible body text and <code>&lt;meta&gt;</code> tags only (not <code>input.value</code>); <code>goguardian-19.js</code> runs strictly on the 7 AI/search origins listed in <code>manifest.json</code>.</li>
+        <li><strong>Defensive note for web developers:</strong> Because <code>goguardian-1.js</code> queries light DOM via <code>document.getElementsByTagName("input")</code> without traversing <code>shadowRoot</code>, encapsulating sensitive inputs inside a Shadow DOM (<code>attachShadow({ mode: "closed" })</code> or <code>"open"</code>) keeps them out of <code>goguardian-1.js</code>'s light-DOM scan (masking still matters for <code>captureVisibleTab</code> screenshots).</li>
       </ul>
     </section>
   </main>
