@@ -23,10 +23,17 @@ systemctl --user daemon-reload
 systemctl --user enable --now goguardian-docs.service
 systemctl --user enable --now goguardian-docs-update.timer
 
-echo "[5/5] Enabling systemd-logind linger for $USER (survives logout)..."
-if ! loginctl enable-linger "$USER" 2>/dev/null; then
+echo "[5/5] Checking systemd-logind linger for $USER (survives logout)..."
+LINGER_STATE="$(loginctl show-user "$USER" -p Linger --value 2>/dev/null || true)"
+if [ "$LINGER_STATE" = "yes" ] || [ -f "/var/lib/systemd/linger/$USER" ]; then
+  echo "Lingering is already enabled for $USER."
+elif loginctl --no-ask-password enable-linger "$USER" 2>/dev/null; then
+  echo "Enabled lingering for $USER."
+elif command -v sudo >/dev/null 2>&1; then
   echo "Unprivileged loginctl failed; trying with sudo..."
   sudo loginctl enable-linger "$USER"
+else
+  echo "Warning: could not enable linger without sudo/polkit. Run as root: loginctl enable-linger $USER"
 fi
 
 loginctl show-user "$USER" -p Linger
