@@ -52,10 +52,11 @@ Or run the steps manually:
 
 ```bash
 cargo build --release
-mkdir -p ~/.config/systemd/user
-cp goguardian-docs.service ~/.config/systemd/user/
+mkdir -p bin ~/.config/systemd/user
+cp target/release/goguardian-docs bin/goguardian-docs
+cp goguardian-docs.service goguardian-docs-update.service goguardian-docs-update.timer ~/.config/systemd/user/
 systemctl --user daemon-reload
-systemctl --user enable --now goguardian-docs.service
+systemctl --user enable --now goguardian-docs.service goguardian-docs-update.timer
 loginctl enable-linger "$USER"
 ```
 
@@ -66,6 +67,21 @@ loginctl show-user "$USER" -p Linger
 ```
 
 If `loginctl enable-linger "$USER"` fails due to polkit permissions, run `sudo loginctl enable-linger "$USER"`.
+
+### Automatic Git Updates (Minimal / Zero Downtime)
+
+`./install-service.sh` also installs [goguardian-docs-update.timer](goguardian-docs-update.timer) and [goguardian-docs-update.service](goguardian-docs-update.service), which run [update-service.sh](update-service.sh) every 2 minutes to check `origin/main` for new commits:
+
+- **Static-only updates (`static/`):** `git pull --ff-only` updates the HTML/CSS/JS files on disk immediately with **0ms downtime** (no restart needed, since `src/main.rs` reads `static/` per request).
+- **Rust backend updates (`src/`, `Cargo.toml`, `Cargo.lock`):** Runs `cargo test` and `cargo build --release` in the background while the existing binary continues serving traffic, atomically swaps `bin/goguardian-docs`, and only then restarts `goguardian-docs.service` (~50–100ms downtime; failed tests/builds abort without taking down the live server).
+
+Useful management commands:
+
+```bash
+systemctl --user list-timers goguardian-docs-update.timer
+journalctl --user -u goguardian-docs-update.service -f
+systemctl --user start goguardian-docs-update.service   # trigger check immediately
+```
 
 Note: [goguardian-docs.service](goguardian-docs.service) binds `127.0.0.1:8080` by default for use behind a reverse proxy (Caddy, Nginx, or Cloudflare Tunnel). Change `Environment=HOST=127.0.0.1` to `Environment=HOST=0.0.0.0` if you want to expose port `8080` directly.
 

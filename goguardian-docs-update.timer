@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodically check Git for GoGuardian Explained updates
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=2min
+RandomizedDelaySec=15s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

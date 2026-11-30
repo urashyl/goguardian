@@ -1,0 +1,10 @@
+[Unit]
+Description=Check Git and redeploy GoGuardian Explained with minimal downtime
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/goguardian
+Environment=PATH=%h/.cargo/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/goguardian/update-service.sh

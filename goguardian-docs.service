@@ -12,9 +12,9 @@ Environment=PORT=8080
 # not a unit-file directive. Attempt best-effort enablement on start; use
 # `install-service.sh` or `sudo loginctl enable-linger "$USER"` if polkit blocks it.
 ExecStartPre=-/usr/bin/env loginctl enable-linger %u
-ExecStart=%h/goguardian/target/release/goguardian-docs
+ExecStart=%h/goguardian/bin/goguardian-docs
 Restart=always
-RestartSec=3
+RestartSec=1
 
 [Install]
 WantedBy=default.target
