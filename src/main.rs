@@ -35,6 +35,7 @@ fn resolve_route(raw_target: &str) -> Route {
         "/methodology" | "/methodology.html" => Route::StaticFile("methodology.html".to_string()),
         "/scripts" | "/scripts.html" => Route::StaticFile("scripts.html".to_string()),
         "/extensions" | "/extensions.html" => Route::StaticFile("extensions.html".to_string()),
+        "/securly" | "/securly.html" => Route::StaticFile("securly.html".to_string()),
         other => {
             let trimmed = other.trim_start_matches('/');
             if trimmed.is_empty() || !is_safe_relative_path(trimmed) {
@@ -296,6 +297,10 @@ mod tests {
             resolve_route("/extensions"),
             Route::StaticFile("extensions.html".into())
         );
+        assert_eq!(
+            resolve_route("/securly"),
+            Route::StaticFile("securly.html".into())
+        );
     }
 
     #[test]
@@ -327,6 +332,10 @@ mod tests {
         assert_eq!(
             resolve_route("/extensions/"),
             Route::StaticFile("extensions.html".into())
+        );
+        assert_eq!(
+            resolve_route("/securly/"),
+            Route::StaticFile("securly.html".into())
         );
         assert_eq!(resolve_route("/api/health/"), Route::ApiHealth);
         assert_eq!(resolve_route("///"), Route::StaticFile("index.html".into()));

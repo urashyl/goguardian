@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Securly Deep-Dive — Student Tracking Explained</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <div>
+          <span class="brand-title">Student Tracking Explained</span>
+          <span class="brand-sub">Securly for Chromebooks — Exhaustive Code Audit</span>
+        </div>
+      </a>
+      <div class="topbar-right">
+        <nav class="nav" aria-label="Documentation sections">
+          <a href="/">Overview</a>
+          <a href="/extensions">All Extensions</a>
+          <a href="/telemetry">Screens &amp; Privacy</a>
+          <a href="/ai-and-docs">AI &amp; Docs</a>
+          <a href="/filtering">Filtering</a>
+          <a href="/teacher-control">Teacher Control</a>
+          <a href="/methodology">How We Know</a>
+          <a href="/scripts">GG Scripts</a>
+        </nav>
+        <div class="mode-switch" role="group" aria-label="Reading mode">
+          <button type="button" data-mode="simple" class="active" aria-pressed="true">Simple</button>
+          <button type="button" data-mode="advanced" aria-pressed="false">Advanced</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 class="simple-only">Securly Deep-Dive: What It Watches &amp; How It Works</h1>
+      <h1 class="advanced-only">Securly for Chromebooks (<code>v3.0.7</code>) — Full Code Audit</h1>
+
+      <p class="simple-only">
+        Securly is one of the most widely used school web filters in K–12 schools. Unlike classroom
+        viewers, Securly does <strong>not</strong> take screenshots of your screen—instead, it
+        checks every website you visit, watches what you type in Google Chat and social media,
+        monitors crisis searches, and collects your home network address and GPS location.
+      </p>
+      <p class="advanced-only">
+        Exhaustive static audit of <code>securly_filter_cws</code> (<code>iheobagjkfklnlikgihanlhcddjoihkg</code>,
+        <code>v3.0.7</code>, MV3): cluster discovery, <code>/broker</code> protocol, 4 IndexedDB stores,
+        12 content scripts (<code>content.min.js</code>–<code>content13.min.js</code>), WebRTC/geolocation
+        offscreen documents, and security flaws including plaintext HTTP config fetches and a manifest
+        content-script swap.
+      </p>
+      <p id="mode-hint" class="muted" style="margin-top:0.55rem;font-size:0.86rem;">
+        Simple view active: plain-English summary for parents and students. Switch to Advanced for code-level proof.
+      </p>
+
+      <div class="stats simple-only">
+        <div class="stat"><div class="num">No</div><div class="lbl">Does not take screenshots of your screen</div></div>
+        <div class="stat"><div class="num">Typing</div><div class="lbl">Watches Google Chat, search bars &amp; social posts</div></div>
+        <div class="stat"><div class="num">Location</div><div class="lbl">Collects home network IP &amp; GPS coordinates</div></div>
+        <div class="stat"><div class="num">12 Scripts</div><div class="lbl">Injected across websites, YouTube, Maps &amp; Meet</div></div>
+      </div>
+
+      <div class="stats advanced-only">
+        <div class="stat"><div class="num">12</div><div class="lbl">Content Scripts (11 static + <code>content13</code>)</div></div>
+        <div class="stat"><div class="num">4</div><div class="lbl">IndexedDB Stores (<code>IWF</code>, <code>NonCIPA</code>, <code>Broker</code>, <code>Config</code>)</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">Offscreen Docs (<code>webrtc.html</code>, <code>geolocation.html</code>)</div></div>
+        <div class="stat"><div class="num">38</div><div class="lbl"><code>cookieMonster()</code> Allowlisted Cookies</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="simple-only">What Securly Actually Collects &amp; Enforces</h2>
+      <h2 class="advanced-only">Core Architecture &amp; Data Collection</h2>
+      <div class="plain-list">
+        <article class="parent-item">
+          <h3>1. Checks every website you visit (and hides pages while checking)</h3>
+          <p class="simple-only">
+            When you open a webpage, Securly hides the page briefly while asking its servers whether
+            the site is allowed. It also blocks certain HTML file downloads and instantly closes tabs
+            that try to load hidden base64 data pages.
+          </p>
+          <p class="advanced-only">
+            <code>content13.min.js</code> (dynamically registered via <code>chrome.scripting.registerContentScripts</code>)
+            sets <code>contentVisibility = "hidden"</code> + <code>#securlyOverlay</code> at
+            <code>document_start</code> and polls <code>"filter-check"</code> every 1s until
+            <code>"filter-clear"</code>, hooking <code>navigation.addEventListener("navigate")</code> across
+            <code>youtube.com</code>, <code>bing.com</code>, and 191 Google TLDs. <code>onBeforeRequest</code>
+            queries <code>{clusterUrl}/broker</code> (cached 30 min in IndexedDB <code>Broker</code>).
+            <code>chrome.downloads.onCreated</code> cancels <code>DENY</code> <code>text/html</code> downloads,
+            and <code>webNavigation.onBeforeNavigate</code> closes <code>data:application/...base64</code> tabs.
+          </p>
+        </article>
+
+        <article class="parent-item">
+          <h3>2. Watches what you type on Google Chat, social sites &amp; search bars</h3>
+          <p class="simple-only">
+            Securly includes a "Think Twice" feature that watches keys as you type on configured
+            websites to warn about bullying words, plus a Google Chat scanner that reads your chat
+            messages, room ID, and who else is in the chat.
+          </p>
+          <p class="advanced-only">
+            <code>content5.min.js</code> (<em>Think Twice</em>, jQuery + <code>FuzzySet</code>) attaches
+            300ms-debounced <code>keypress</code> listeners to inputs, textareas, <code>contenteditable</code>,
+            and open Shadow DOMs on <code>thinkTwiceSites</code>, reporting to <code>POST {clusterUrl}/thinktwice</code>.
+            <code>content10.min.js</code> hooks <code>chat.google.com</code> textboxes and Send buttons,
+            matching <code>pmatch.json</code> (<code>Bully</code>/<code>Grief</code>/<code>Violence</code>) and
+            posting <code>chatRoomId</code>, <code>chatMembers</code>, and context to <code>/gchat</code>.
+            <code>trackerService.trackBeforeRequest</code> inspects social <code>requestBody</code> payloads
+            and reports to <code>/socialActivity</code>.
+          </p>
+        </article>
+
+        <article class="parent-item">
+          <h3>3. Collects your home network IP address and GPS location</h3>
+          <p class="simple-only">
+            If enabled by the school, Securly quietly checks your computer's private home network
+            address and your GPS coordinates in the background and attaches them to your browsing logs
+            and blocked-page reports.
+          </p>
+          <p class="advanced-only">
+            <code>webrtc.html</code> / <code>webrtc.js</code> creates <code>RTCPeerConnection({iceServers: []})</code>
+            every 10 min (<code>fetchInternalIp</code>) to extract RFC1918 LAN IPs. <code>geolocation.html</code> /
+            <code>geolocation.js</code> + <code>content7.min.js</code> collect <code>geoLat</code>/<code>geoLng</code>
+            when <code>/getGeoStatus</code> is enabled (5-min alarm + <code>?ip=1</code> change check). Both
+            <code>internal_ip</code> and <code>lat</code>/<code>lng</code> are appended to <code>/broker</code>,
+            <code>/blocked</code>, <code>/flaggedSearches</code>, and <code>/socialActivity</code>.
+          </p>
+        </article>
+
+        <article class="parent-item">
+          <h3>4. Forces YouTube Restricted Mode, SafeSearch &amp; minimum window size</h3>
+          <p class="simple-only">
+            Securly can hide YouTube comments, thumbnails, and sidebars, block Google Search mini-games,
+            force SafeSearch on search engines, and automatically resize small browser windows back up
+            to at least half the screen.
+          </p>
+          <p class="advanced-only">
+            Uses <code>declarativeNetRequest</code> rules <code>id: 1</code> (<code>X-GoogApps-Allowed-Domains</code>)
+            and <code>id: 2</code> (<code>YouTube-Restrict: Strict|Moderate</code>), plus MAIN-world
+            <code>fetchPatch</code> on <code>/youtubei/v1/player|next|browse</code>.
+            <code>windows.onCreated</code> / <code>onRemoved</code> resizes windows smaller than 50% of primary
+            <code>workArea</code> back to 50% centered.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="simple-only">Security &amp; Privacy Weaknesses Found</h2>
+      <h2 class="advanced-only">Security Findings, Hardcoded Secrets &amp; Code Bugs</h2>
+      <div class="plain-list">
+        <article class="parent-item">
+          <h3>1. Unencrypted downloads of filter settings</h3>
+          <p class="simple-only">
+            Securly downloads its main configuration and chat-word lists over an unencrypted web
+            connection (<code>http://</code> instead of <code>https://</code>), which means someone on
+            the same network could tamper with those lists.
+          </p>
+          <p class="advanced-only">
+            <code>downloadConfig()</code> fetches <code>http://cdn1.securly.com/config.json</code> and
+            <code>downloadPhraseMatch()</code> fetches <code>http://cdn1.securly.com/pmatch.json</code> over
+            <strong>plaintext HTTP</strong> without signature verification—allowing an on-path attacker to
+            inject wildcard <code>skiplist</code> entries (<code>"*": -1</code>) or alter
+            <code>proxyIdentification</code> / <code>vectorExpansionRules</code>.
+          </p>
+        </article>
+
+        <article class="parent-item advanced-only">
+          <h3>2. Hardcoded AES Passphrases &amp; Built-in Bypasses</h3>
+          <p>
+            <code>securly.min.js</code> hardcodes <code>thinkTwicePassPhrase = "Th!nkTw!ce"</code> and
+            <code>phraseMatchPassPhrase = "SeCuRlY@321$"</code> for <code>CryptoJS.AES.decrypt</code>.
+            <code>interceptOrNot()</code> skips <code>securly.com</code>, top-level <code>file://*</code>,
+            <code>accounts.google.com</code>, <code>docs.google.com</code>, <code>code.google.com</code>,
+            <code>appengine.google.com</code>, <code>/calendar/</code>, <code>/cloudprint</code>,
+            <code>AVOID_OS</code> (empty email), <code>UNKNOWN_SCHOOL</code>, and <code>REFWL</code> YouTube referrers.
+          </p>
+        </article>
+
+        <article class="parent-item advanced-only">
+          <h3>3. Manifest Content-Script Swap &amp; Runtime Bugs</h3>
+          <p>
+            In <code>manifest.json</code>, <code>content9.min.js</code> (Rammerhead proxy detector) is
+            mistakenly scoped to <code>https://www.google.*/*</code> (<code>include_globs</code>), so it
+            never runs on actual Rammerhead proxy domains, while <code>content8.min.js</code> (Google Games
+            blocker) runs on <code>&lt;all_urls&gt;</code> at <code>document_start</code>. Additional bugs in
+            <code>securly.min.js</code> / <code>content.min.js</code>: <code>chrome.alrms.clear</code> typo,
+            undefined <code>info.tabId</code> in <code>setBlockedPage()</code>, <code>activeTab.id</code> instead
+            of <code>t.sender.tab.id</code> in <code>rproxport</code>, lowercase <code>hiderecommended</code> /
+            <code>onwindowscroll</code> <code>ReferenceError</code>s, and duplicate <code>&amp;subframe=1</code>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card advanced-only">
+      <h2>All 12 Securly Content Scripts</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Script</th><th>Matches</th><th>Timing</th><th>Role</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>content.min.js</code></td><td><code>youtube.com</code>, <code>youtube-nocookie.com</code></td><td><code>document_start</code> (all frames)</td><td>Extracts video/channel/category + MAIN-world <code>fetchPatch</code>; removes comments/thumbnails/related</td></tr>
+            <tr><td><code>content2.min.js</code></td><td><code>google.com/maps/*</code></td><td><code>document_idle</code> (all frames)</td><td>Observes <code>&lt;title&gt;</code> changes and sends <code>MapsURL</code></td></tr>
+            <tr><td><code>content3.min.js</code></td><td>Google/Bing/Yahoo <code>/search*</code>, <code>youtube.com/*</code></td><td><code>document_idle</code> (all frames)</td><td>Scans crisis oneboxes against <code>selfharmlist</code> &rarr; <code>/flaggedSearches</code></td></tr>
+            <tr><td><code>content4.min.js</code></td><td><code>&lt;all_urls&gt;</code> (top frame)</td><td><code>document_idle</code></td><td>Wellness Pathways banner + "I need help" textarea</td></tr>
+            <tr><td><code>content5.min.js</code></td><td><code>&lt;all_urls&gt;</code> (all frames)</td><td><code>document_idle</code></td><td><em>Think Twice</em> keystroke monitor (<code>FuzzySet</code> + Shadow DOM) &rarr; <code>/thinktwice</code></td></tr>
+            <tr><td><code>content6.min.js</code></td><td><code>meet.google.com/*</code></td><td><code>document_idle</code> (all frames)</td><td>Reports <code>getGoogleMeetUrl</code> 2s after load</td></tr>
+            <tr><td><code>content7.min.js</code></td><td><code>*.securly.com/crextn/geoloc.html</code></td><td><code>document_idle</code></td><td><code>navigator.geolocation.getCurrentPosition</code> relay</td></tr>
+            <tr><td><code>content8.min.js</code></td><td><code>&lt;all_urls&gt;</code> (all frames)</td><td><code>document_start</code></td><td>Google Games blocker (<code>/search</code> funbox, <code>/fbx</code>) — swapped with <code>content9</code></td></tr>
+            <tr><td><code>content9.min.js</code></td><td><code>https://www.google.*/*</code></td><td><code>document_idle</code> (all frames)</td><td>Rammerhead proxy detector (SHA-256 + SVG + placeholder) — mis-scoped in manifest</td></tr>
+            <tr><td><code>content10.min.js</code></td><td><code>chat.google.com/*</code></td><td><code>document_start</code> (all frames)</td><td>Google Chat monitor (<code>pmatch.json</code>) &rarr; <code>/gchat</code></td></tr>
+            <tr><td><code>content11.min.js</code></td><td><code>&lt;all_urls&gt;</code> (all frames)</td><td><code>document_start</code></td><td>Configurable <code>proxyIdentification</code> DOM scanner &rarr; <code>/proxy</code></td></tr>
+            <tr><td><code>content13.min.js</code></td><td>Dynamic <code>&lt;all_urls&gt;</code> (excl. Securly/Accounts)</td><td><code>document_start</code> (all frames)</td><td><code>contentVisibility: hidden</code> pre-hide overlay + SPA <code>navigate</code> hook</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>MIT Licensed &bull; <a href="https://github.com/urashyl/goguardian" target="_blank" rel="noopener noreferrer">GitHub</a> &bull; Contact: <a href="mailto:goguardian@urashyl.dev">goguardian@urashyl.dev</a></span>
+    <span id="rust-status" class="badge">Checking Rust backend...</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

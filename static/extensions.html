@@ -260,7 +260,7 @@
         </article>
 
         <article class="parent-item" id="deep-dive-securly_filter_cws">
-          <h3>Securly for Chromebooks <code class="advanced-only">v3.0.7</code></h3>
+          <h3>Securly for Chromebooks <code class="advanced-only">v3.0.7</code> &mdash; <a href="/securly">Full Deep-Dive &rarr;</a></h3>
           <p class="simple-only">
             Checks every website you visit against school blocklists, watches what you type into search
             bars and Google Chat for concerning words, scans social media posts, filters YouTube, and
@@ -510,7 +510,9 @@
           const isDeep = it.analysis_status === "Deep-Dive Complete";
           const deepHref = it.slug === "goguardian"
             ? "/telemetry"
-            : `#deep-dive-${it.slug === "bark_watchdog" ? "bark_for_chrome" : it.slug === "impero_backdrop_alt" ? "impero_backdrop_mv3" : it.slug}`;
+            : it.slug === "securly_filter_cws"
+              ? "/securly"
+              : `#deep-dive-${it.slug === "bark_watchdog" ? "bark_for_chrome" : it.slug === "impero_backdrop_alt" ? "impero_backdrop_mv3" : it.slug}`;
           const statusBadge = isDeep
             ? `<a href="${deepHref}" class="badge green"><span class="simple-only">Full Check Done</span><span class="advanced-only">Deep-Dive Complete</span></a>`
             : `<span class="badge amber"><span class="simple-only">Quick Scan</span><span class="advanced-only">Basic Triage</span></span>`;
