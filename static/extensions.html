@@ -40,9 +40,9 @@
       <p>
         Static capability inventory across <strong>23 Chrome Manifest V3 extensions</strong> used in K–12
         schools for web filtering, student safety alerts, classroom screen monitoring, exam proctoring,
-        and single sign-on. <strong>10 extensions</strong> now have completed deep-dives (GoGuardian
-        plus 9 small extensions below); the remaining 13 medium/large extensions are triaged and ready
-        for one-by-one deep-dives.
+        and single sign-on. <strong>14 extensions</strong> now have completed deep-dives (GoGuardian,
+        9 small extensions, and 4 medium extensions below); the remaining large/utility extensions are
+        triaged and ready for deep-dives.
       </p>
       <p id="mode-hint" class="muted" style="margin-top:0.55rem;font-size:0.86rem;">
         Simple view active: plain-English summary for parents and students. Switch to Advanced for code-level proof.
@@ -96,6 +96,69 @@
             <tr><td colspan="5" class="muted">Loading...</td></tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Completed Medium-Extension Deep-Dives (4 Extensions)</h2>
+      <p class="muted">
+        Code-level findings from static inspection of <code>smoothwall_cloud</code>,
+        <code>lockdown_browser</code>, <code>lockdown_ap_classroom</code>, and <code>dyknow_cloud</code>.
+      </p>
+      <div class="plain-list">
+        <article class="parent-item" id="deep-dive-smoothwall_cloud">
+          <h3>Smoothwall Cloud Filter (<code>v3.2.7</code>)</h3>
+          <p>
+            Covers every webpage (including iframes) with a blank white overlay at load while scraping up
+            to 256 KB of raw page HTML every 5 seconds for weighted-phrase scanning. Does
+            <strong>not</strong> capture tab screenshots, but uploads gzipped access logs, triggers
+            safeguarding alerts, filters YouTube videos, and harvests private IP addresses via WebRTC.
+          </p>
+          <p class="tech-note advanced-only">
+            <code>content-script.js</code> (<code>*://*/*</code>, <code>all_frames: true</code>,
+            <code>document_start</code>) sends <code>outerHTML.substring(0, 256000)</code> every 5s;
+            Azure AppendBlob <code>log.gz</code> + Firestore <code>cldflt.rtlv</code> +
+            <code>com.smoothwall.chrome.bridge</code> + Qoria <code>127.0.0.1:5769</code>;
+            <code>views/block-page.js</code> has a <code>.innerHTML</code> XSS sink from <code>?data=</code>;
+            <code>FilterController._processRequest</code> allows YouTube requests with <code>tabId === -1</code>.
+          </p>
+        </article>
+
+        <article class="parent-item" id="deep-dive-lockdown_browser">
+          <h3>LockDown Browser (<code>v0.4.93</code>) &amp; AP Classroom Edition (<code>v0.4.79</code>)</h3>
+          <p id="deep-dive-lockdown_ap_classroom">
+            ChromeOS exam lockdown extension: forces fullscreen, steals focus back on window switch,
+            blocks external monitors and VMs, disables all other non-allowlisted extensions, wipes
+            history and sets a black wallpaper, blocks OS screen recording using Widevine DRM, and
+            polls the clipboard every 3 seconds to catch screenshots.
+          </p>
+          <p class="tech-note advanced-only">
+            <code>https://smc-service-cloud.respondus2.com/MONServer/chromebook/*.do</code>; Widevine DRM
+            (<code>com.widevine.alpha</code>) on hidden <code>&lt;video&gt;</code>; 3s
+            <code>navigator.clipboard.read()</code> for <code>image/png</code>; WebGL renderer VM check;
+            <code>0.4.93</code> adds ChromeOS dock/shelf mouse blocking, 8s <code>JSESSIONID</code>
+            storage check, PostHog OEM telemetry, and 52-partner OEM registry vs <code>0.4.79</code>
+            (<code>oem: true</code>, <code>index_code: "jb"</code>).
+          </p>
+        </article>
+
+        <article class="parent-item" id="deep-dive-dyknow_cloud">
+          <h3>Dyknow Cloud (<code>v7.11.06.64</code>)</h3>
+          <p>
+            ChromeOS-only classroom monitor and continuous activity tracker: captures live tab
+            screenshots, records every visited URL and page title into a 5-day local cache with
+            hourly uploads even outside live teacher sessions, disables other extensions, locks
+            screens fullscreen, and can close or switch student tabs.
+          </p>
+          <p class="tech-note advanced-only">
+            <code>oauth.dyknow.me/oauth/authenticate</code> (passwordless email-only
+            <code>grant_type: .../tacet</code> + hardcoded Basic auth header in
+            <code>js/mjs/settings.js</code>); SignalR hubs on <code>api.dyknow.me</code>
+            (<code>switchboard</code>) &amp; <code>satellite*</code> (<code>broadcasthub</code>);
+            <code>captureVisibleTab</code> + <code>OffscreenCanvas</code> JPEG PUT to S3;
+            <code>activityCollector.js</code> uploads gzipped hourly batches.
+          </p>
+        </article>
       </div>
     </section>
 
