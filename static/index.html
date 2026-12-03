@@ -36,284 +36,224 @@
 
   <main class="container">
     <section class="hero">
-      <h1>What School Browser Extensions Track on Student Devices</h1>
-      <p>
-        School-issued Chromebooks and managed student Chrome profiles routinely run enterprise
-        extensions for web filtering, student safety alerts, classroom management, and exam
-        proctoring. This independent guide documents what these tools actually watch, control, and
-        transmit—starting with a complete deep-dive of <strong>GoGuardian</strong> (<code>v4.1.249</code>)
-        and expanding across <strong><a href="/extensions">23 triaged school extensions</a></strong>
-        (Securly, Lightspeed, Blocksi, Smoothwall, Bark, Dyknow, Impero, LanSchool, Proctorio,
-        Honorlock, LockDown Browser, and more).
+      <h1 class="simple-only">What School Software Sees on Student Devices</h1>
+      <h1 class="advanced-only">School Browser Tracking &amp; Extension Telemetry</h1>
+
+      <p class="simple-only">
+        Most school laptops and Chromebooks have invisible add-ons installed by the school district.
+        We read the actual code inside <strong>23 of the most common school add-ons</strong>—like
+        GoGuardian, Securly, Lightspeed, LanSchool, Dyknow, Bark, Smoothwall, and LockDown
+        Browser—to explain in plain English what they watch, what they record, and what teachers can
+        control.
       </p>
+      <p class="advanced-only">
+        Independent static code analysis of <strong>23 Chrome Manifest V3 extensions</strong> used across
+        K–12 filtering, safety alerting, classroom management, exam proctoring, and SSO telemetry.
+        <strong>14 extensions</strong> have completed code-level deep-dives (GoGuardian <code>v4.1.249</code>,
+        9 small extensions, and 4 medium extensions), with full endpoint, permission, and DOM-hook
+        evidence.
+      </p>
+
       <p id="mode-hint" class="muted" style="margin-top:0.55rem;font-size:0.86rem;">
         Simple view active: plain-English summary for parents and students. Switch to Advanced for code-level proof.
       </p>
 
       <div class="stats simple-only">
         <div class="stat">
-          <div class="num">Every 3s</div>
-          <div class="lbl">Live screen capture during active teacher sessions</div>
+          <div class="num">23 Tools</div>
+          <div class="lbl">School filters, classroom monitors &amp; test blockers checked</div>
+        </div>
+        <div class="stat">
+          <div class="num">Screens</div>
+          <div class="lbl">Many can take live screenshots &amp; close or switch tabs</div>
+        </div>
+        <div class="stat">
+          <div class="num">Typing &amp; AI</div>
+          <div class="lbl">Several read keys you type, Google Docs, &amp; AI chatbot prompts</div>
         </div>
         <div class="stat">
           <div class="num">24 / 7</div>
-          <div class="lbl">At-home &amp; weekend monitoring stays ON unless restricted (ON in tested config)</div>
-        </div>
-        <div class="stat">
-          <div class="num">7 AI Tools</div>
-          <div class="lbl">Prompts captured on ChatGPT, Gemini, Claude &amp; more</div>
-        </div>
-        <div class="stat">
-          <div class="num">Every Doc</div>
-          <div class="lbl">Forces Google Docs to expose draft text for scanning</div>
+          <div class="lbl">Many keep logging at home &amp; on weekends unless restricted</div>
         </div>
       </div>
 
       <div class="stats advanced-only">
-        <div class="stat"><div class="num">22</div><div class="lbl">Content Scripts (<code>1.js</code>–<code>22.js</code>)</div></div>
-        <div class="stat"><div class="num">10</div><div class="lbl">Backend Microservices</div></div>
-        <div class="stat"><div class="num">7</div><div class="lbl">AI Chatbot Adapters</div></div>
-        <div class="stat"><div class="num">6</div><div class="lbl">Pusher Real-Time Channels</div></div>
+        <div class="stat"><div class="num">23</div><div class="lbl">MV3 Extensions Triaged (<a href="/extensions">Directory</a>)</div></div>
+        <div class="stat"><div class="num">14</div><div class="lbl">Code-Level Deep-Dives Complete</div></div>
+        <div class="stat"><div class="num">8</div><div class="lbl">Extensions With Screen Capture APIs</div></div>
+        <div class="stat"><div class="num">4</div><div class="lbl">Extensions Hooking AI Chatbots</div></div>
       </div>
     </section>
 
     <section class="card">
-      <h2>Case Study 1: GoGuardian (<code>v4.1.249</code> Deep-Dive)</h2>
-      <p class="muted">
-        Most families assume school software just blocks bad websites. Static inspection of
-        GoGuardian (and initial triage of 22 peer extensions in <a href="/extensions">All Extensions</a>)
-        shows student monitoring agents do significantly more:
+      <h2 class="simple-only">What Parents &amp; Students Should Know First</h2>
+      <h2 class="advanced-only">Cross-Vendor Findings (From 14 Deep-Dives)</h2>
+      <p class="muted simple-only">
+        Most families assume school software just blocks bad websites. Looking directly at the code
+        shows these tools do much more across almost every major vendor:
+      </p>
+      <p class="muted advanced-only">
+        Common telemetry, interception, and control patterns verified across GoGuardian, Securly,
+        Lightspeed Insight, LanSchool, Dyknow, Smoothwall, Impero EdPro, Bark, ContentKeeper,
+        LearnPlatform, Assessment Assistant, and Respondus LockDown Browser:
       </p>
 
       <div class="plain-list">
         <article class="parent-item">
-          <h3>1. Your child's screen can be captured every 3 seconds</h3>
-          <p>
-            Whenever a teacher session is active, GoGuardian streams screenshots of the browser
-            every 3 seconds along with every open tab, page title, and how many milliseconds the
-            student has been idle. Teachers can also request higher-resolution screenshots, lock the
-            screen, close tabs (bypassing "unsaved changes" warnings), mute Google Meet, or draw
-            directly over the screen.
+          <h3>1. Your screen can be captured and controlled remotely</h3>
+          <p class="simple-only">
+            Classroom tools like <strong>GoGuardian</strong>, <strong>LanSchool</strong>, and
+            <strong>Dyknow</strong> let teachers view live screenshots of your browser (as often as
+            every 3 seconds), lock your screen, mute audio, or close tabs remotely.
           </p>
-          <p class="tech-note advanced-only">
-            Verified via <code>LiveState v6</code> (<code>LIVE_STATE_INTERVAL_MS = 3000</code>),
-            <code>ExtScreenshots</code>, Pusher <code>client-shadow</code> /
-            <code>client-annotate-screen-request</code>, and <code>goguardian-13.js</code>
-            clearing <code>window.onbeforeunload</code>.
-          </p>
-        </article>
-
-        <article class="parent-item">
-          <h3>2. At-home &amp; weekend tracking is ON unless a school restricts it</h3>
-          <p>
-            At-home monitoring is not an opt-in feature that starts turned off—it is the opposite.
-            GoGuardian runs <strong>24/7 at home, at night, and on weekends</strong> unless a
-            district explicitly enables school-hours or school-Wi-Fi restrictions. In the real-world
-            policy inspected for this research, those restrictions were turned <strong>off</strong>,
-            meaning 24/7 at-home monitoring was <strong>active</strong>—even on unmanaged or
-            personal computers signed into the school Chrome profile.
-          </p>
-          <p class="tech-note advanced-only">
-            Controlled by <code>privacySettings.scheduling</code>,
-            <code>monitorAtSchoolOnly</code>, <code>filterAtSchoolOnly</code>, and
-            <code>onlyMonitorManagedDevices</code> in <code>GET /v1/policy</code>.
+          <p class="advanced-only">
+            <strong>GoGuardian</strong> (<code>LiveState v6</code> every 3s), <strong>Dyknow Cloud</strong>
+            (<code>ThumbnailActiveTab</code> JPEG PUT to S3), and <strong>LanSchool Web Helper</strong>
+            (<code>captureVisibleTab</code> + <code>OffscreenCanvas</code>) stream tab screenshots and
+            control tabs/windows; <strong>Smoothwall</strong> and <strong>Securly</strong> do not use
+            <code>captureVisibleTab</code>.
           </p>
         </article>
 
         <article class="parent-item">
-          <h3>3. Camera previews in a browser tab appear in screenshots</h3>
-          <p>
-            GoGuardian does <strong>not</strong> secretly turn on a laptop's webcam on its own, and
-            Chrome blocks extensions from screenshotting the built-in Chromebook Camera app.
-            However, if a student looks at themselves in any normal webpage (such as a Google Meet
-            or Zoom preview, or a webcam website), live and periodic screenshots <strong>will
-            capture their face and room</strong>.
+          <h3>2. Some tools read what you type and the full text of webpages</h3>
+          <p class="simple-only">
+            Several school filters don't just check website addresses—they read the actual text on
+            pages or watch keys as you type. <strong>LanSchool</strong> keeps a rolling log of keys
+            typed on any site, <strong>Securly</strong> watches Google Chat and search boxes, and
+            <strong>Smoothwall</strong> and <strong>Impero</strong> scan the text of every page you open.
           </p>
-          <p class="tech-note advanced-only">
-            <code>background.js</code> contains zero <code>getUserMedia</code> calls (webcam APIs
-            exist only in WebRTC call pages); <code>chrome.tabs.captureVisibleTab()</code> captures
-            rendered <code>http(s)://</code> pixels while failing on <code>chrome://</code> URLs.
-          </p>
-        </article>
-
-        <article class="parent-item">
-          <h3>4. Google Docs drafts and AI chatbot prompts are read</h3>
-          <p>
-            Even though Google Docs draws documents onto a canvas for performance, GoGuardian injects
-            code that forces Google Docs to expose hidden text so drafts and titles can be scanned.
-            It also captures prompts typed into ChatGPT, Google Gemini, Claude, Microsoft Copilot,
-            NotebookLM, and Google AI Mode.
-          </p>
-          <p class="tech-note advanced-only">
-            <code>goguardian-4.js</code> sets <code>_docs_force_html_by_ext</code>;
-            <code>19.js</code> and server-pushed selectors in <code>22.js</code> forward AI prompts
-            to <code>ai-events-intake.goguardian.com/v1/submit</code> and Beacon.
+          <p class="advanced-only">
+            <strong>LanSchool</strong> injects <code>js/kl.js</code> (<code>&lt;all_urls&gt;</code>,
+            <code>all_frames: true</code>) into a 50-char keystroke buffer; <strong>Securly</strong>
+            hooks <code>keypress</code> (<code>content5.min.js</code>) and <code>chat.google.com</code>
+            (<code>content10.min.js</code>); <strong>Smoothwall</strong> sends up to 256 KB of
+            <code>outerHTML</code> every 5s; <strong>Impero EdPro</strong> sends full
+            <code>innerText</code> over unencrypted <code>ws://localhost:30019</code>.
           </p>
         </article>
 
         <article class="parent-item">
-          <h3>5. Automated AI scores "off-task" reading &amp; scans images</h3>
-          <p>
-            During class, the full visible text of whatever article or page the student is reading
-            can be sent to an AI off-task scorer, while an on-device AI model scans images on
-            webpages. If a Smart Alert triggers on a background tab, GoGuardian can briefly switch
-            focus to that tab, snap a screenshot, and switch back.
+          <h3>3. AI chatbots and Google Docs are monitored</h3>
+          <p class="simple-only">
+            If you use ChatGPT, Google Gemini, Claude, or Google Docs while signed into a school
+            account, tools like <strong>GoGuardian</strong> and <strong>Bark</strong> can capture the
+            exact questions you type and read your document titles and drafts.
           </p>
-          <p class="tech-note advanced-only">
-            Uses <code>POST /v1/teacher/taskiness/predict</code>, an 8-shard TF.js MobileNet model
-            in <code>goguardian-18.js</code>, and <code>chrome.tabs.update(..., { active: true })</code>
-            inside <code>[lib/screenshot]</code>.
+          <p class="advanced-only">
+            <strong>GoGuardian</strong> captures prompts across 7 AI platforms (plus Google AI Mode
+            <code>udm=50</code> in <code>v4.1.249</code>) and forces Google Docs into HTML mode
+            (<code>_docs_force_html_by_ext</code>); <strong>Bark for Chrome</strong> wraps
+            <code>fetch</code>/<code>XHR</code> on <code>gemini.google.com</code> (<code>StreamGenerate</code>)
+            and <code>canva.com</code>; <strong>Securly</strong> hooks search and crisis boxes.
           </p>
         </article>
 
         <article class="parent-item">
-          <h3>6. Form inputs &amp; passwords can be sent to ML classifiers</h3>
-          <p>
-            While GoGuardian does <strong>not</strong> run a live keystroke-by-keystroke keylogger
-            (and does <strong>not</strong> secretly turn on the webcam), its page-content extractor
-            reads <code>.value</code> from <strong>every visible <code>&lt;input&gt;</code> and
-            <code>&lt;textarea&gt;</code></strong> on webpages <strong>without filtering out
-            <code>type="password"</code></strong>. If a password is autofilled or present when a
-            page finishes loading, a tab is switched, or the page DOM updates (such as a strength
-            meter or validation message), its lowercased value (unless digits-only) is included in
-            payloads sent to GoGuardian's Beacon and Smart Alerts classifiers—unless the site is
-            allowlisted or monitoring is disabled.
+          <h3>4. Tracking can continue at home, at night, and on personal laptops</h3>
+          <p class="simple-only">
+            Unless a school district explicitly turns on school-hours or school-Wi-Fi limits, many of
+            these tools keep recording your browsing history at home and on weekends—and even on a
+            personal computer if you stay signed into a school Chrome profile.
           </p>
-          <p class="tech-note advanced-only">
-            <code>goguardian-1.js</code> collects <code>this.inputValue = ci(t.input, !0, "value")</code>
-            and <code>this.textareaValue = ci(t.textarea, !0, "value")</code> with no
-            <code>type !== "password"</code> filter, and <code>background.js</code> forwards
-            <code>domContent.form.inputValues</code> to <code>BeaconPredict</code> and
-            <code>inputValue</code>/<code>textareaValue</code> to <code>SmartAlertsPredict</code>
-            (<code>GoX3Predictor</code>).
+          <p class="advanced-only">
+            <strong>GoGuardian</strong> defaults to 24/7 monitoring unless <code>monitorAtSchoolOnly</code>
+            is enabled; <strong>Dyknow Cloud</strong> (<code>activityCollector.js</code>) caches up to 5
+            days of URLs/titles locally and uploads hourly batches outside live sessions;
+            <strong>Securly</strong> and <strong>Smoothwall</strong> harvest private LAN IPs via WebRTC
+            ICE candidates.
+          </p>
+        </article>
+
+        <article class="parent-item">
+          <h3>5. Test-taking extensions lock down your whole device</h3>
+          <p class="simple-only">
+            Exam tools like <strong>LockDown Browser</strong> and <strong>Assessment Assistant</strong>
+            force full-screen mode, turn off all other browser add-ons, clear browsing history, block
+            extra monitors, and watch your clipboard every few seconds to stop screenshots.
+          </p>
+          <p class="advanced-only">
+            <strong>LockDown Browser</strong> (<code>0.4.93</code>) uses <code>com.widevine.alpha</code>
+            DRM to block OS screen recording, polls <code>navigator.clipboard.read()</code> every 3s for
+            <code>image/png</code>, checks WebGL renderer for VMs, sets black wallpaper, and disables
+            extensions via <code>management.setEnabled</code>; <strong>Assessment Assistant</strong> uses
+            <code>locked-fullscreen</code> windows controlled by Google Forms.
           </p>
         </article>
       </div>
     </section>
 
     <section class="card">
-      <h2>Questions Parents Can Ask Their School District</h2>
-      <ul class="tight">
-        <li><strong>After-hours &amp; weekend rules:</strong> Are school-hours and school-IP scheduling limits enabled, or is monitoring running 24/7 at home?</li>
-        <li><strong>Data retention:</strong> How long are captured screenshots, browsing logs, AI chatbot prompts, and form/input values sent to Beacon &amp; Smart Alerts classifiers stored, and when are they deleted?</li>
-        <li><strong>Who has access:</strong> Which staff members can view live student screens, receive safety/Smart Alerts, or inspect saved snapshots?</li>
-        <li><strong>Personal home devices:</strong> If a student signs into Chrome with a school Google account on a family-owned PC or Mac, does the district restrict monitoring to managed Chromebooks only?</li>
-        <li><strong>Transparency to families:</strong> Are parents and students notified in writing about Google Docs scanning, AI prompt logging, and live screen capture?</li>
-      </ul>
+      <h2 class="simple-only">Browse All 23 School Extensions</h2>
+      <h2 class="advanced-only">All 23 Extensions &amp; GoGuardian Multi-Page Case Study</h2>
+      <p class="muted simple-only">
+        See what each individual tool can do—or dive into our full multi-page breakdown of GoGuardian,
+        the most common school monitoring tool.
+      </p>
+      <p class="muted advanced-only">
+        Start with the <a href="/extensions">23-extension capability directory</a> (including 13
+        completed small &amp; medium deep-dives), or explore the 5-part GoGuardian (<code>v4.1.249</code>)
+        case study below.
+      </p>
+
+      <div class="grid-2" style="margin-bottom:0.9rem;">
+        <div>
+          <h3><a href="/extensions">All 23 School Extensions &rarr;</a></h3>
+          <p class="muted simple-only">Compare Securly, Lightspeed, LanSchool, Dyknow, Smoothwall, Bark, LockDown Browser, GoGuardian &amp; more.</p>
+          <p class="muted advanced-only">Searchable capability matrix, permissions, observed backend domains, and 13 completed small/medium deep-dives.</p>
+        </div>
+        <div>
+          <h3><a href="/methodology">How We Found This Out &rarr;</a></h3>
+          <p class="muted simple-only">How we safely inspected the public code of these add-ons to verify what they actually do.</p>
+          <p class="muted advanced-only">CRX3 extraction, static bundle analysis, and the offline ChromeOS Flex <code>USS</code> / <code>fscrypt</code> v2 forensic pipeline.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:0.5rem;">GoGuardian Case Study (Deep-Dive Pages)</h3>
+      <div class="grid-3" style="margin-top:0.5rem;">
+        <div>
+          <h4><a href="/telemetry">1. Screens &amp; Privacy &rarr;</a></h4>
+          <p class="muted">Screenshots, camera previews, hidden tabs, and device tracking.</p>
+        </div>
+        <div>
+          <h4><a href="/ai-and-docs">2. AI Chatbots &amp; Google Docs &rarr;</a></h4>
+          <p class="muted">Prompt logging on 7 AI tools, Google Docs drafts, and YouTube hooks.</p>
+        </div>
+        <div>
+          <h4><a href="/filtering">3. Site Filtering &amp; Schedules &rarr;</a></h4>
+          <p class="muted">How websites are blocked, Google Search filtering, and after-hours schedules.</p>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:0.65rem;">
+        <div>
+          <h4><a href="/teacher-control">4. Teacher Live Control &rarr;</a></h4>
+          <p class="muted">3-second screen viewing, screen locks, forced tab closing, and Meet mute.</p>
+        </div>
+        <div>
+          <h4><a href="/scripts">5. GoGuardian Scripts &amp; IPC &rarr;</a></h4>
+          <p class="muted">Reference table of GoGuardian's page scripts and internal message channels.</p>
+        </div>
+      </div>
     </section>
 
-    <div class="callout in-plain-english simple-only">
-      <div>
-        <strong>Want to verify the code-level details?</strong> Switch to <strong>Advanced</strong>
-        mode to view exact Manifest V3 permissions, the 10 backend domains, internal code paths, and
-        the offline forensic pipeline.
-      </div>
-      <button type="button" class="btn secondary" data-enable-advanced>Switch to Advanced View</button>
-    </div>
-
-    <div class="callout warn">
-      <strong>Copyright &amp; Privacy Notice:</strong> Proprietary GoGuardian source bundles, assets,
-      and ML weights are <strong>not</strong> redistributed in this repository due to copyright.
-      All explanations here are original technical documentation based on static inspection.
-      No student, teacher, district, or credential data is included.
-    </div>
-
-    <div class="grid-2 advanced-only">
-      <section class="card">
-        <h2>Manifest V3 Permissions <span class="badge blue">manifest.json</span></h2>
-        <p class="muted">
-          Because GoGuardian is deployed via Chrome Enterprise policy on managed profiles, it retains
-          privileged permissions—including <code>webRequestBlocking</code> inside Manifest V3.
-        </p>
-        <ul class="tight">
-          <li><code>&lt;all_urls&gt;</code> host permissions + <code>webRequest</code> / <code>webRequestBlocking</code></li>
-          <li><code>tabs</code>, <code>activeTab</code>, <code>webNavigation</code>, <code>scripting</code> (including dynamic script injection)</li>
-          <li><code>enterprise.deviceAttributes</code> (managed Chromebook Directory Device ID lookup)</li>
-          <li><code>management</code> (enumerate, audit, and disable other installed Chrome extensions)</li>
-          <li><code>nativeMessaging</code> (bridges to <code>chromium.goguardian.ggwindows</code> on Windows)</li>
-          <li><code>system.cpu</code> &amp; <code>system.memory</code> (hardware profiling)</li>
-          <li><code>offscreen</code> (hidden DOM parser for Google account HTML scraping)</li>
-          <li><code>identity</code>, <code>identity.email</code>, <code>idle</code>, <code>alarms</code>, <code>notifications</code>, <code>unlimitedStorage</code></li>
-        </ul>
-      </section>
-
-      <section class="card">
-        <h2>Advanced Technical Summary <span class="badge green">v4.1.246</span></h2>
-        <ul class="tight">
-          <li><strong>Entity flushing:</strong> Tab state, titles, idle timers, and iframe URLs batch to <code>Zephyr</code> every 60s (or 1s under increased flush rate).</li>
-          <li><strong><code>about:blank</code> bypasses defeated:</strong> Dynamically injects <code>goguardian-21.js</code> (<code>html2canvas-pro</code>) for visual capture and uses <code>webNavigation.getAllFrames</code> to log embedded iframe URLs and Panther categories.</li>
-          <li><strong>Extension control:</strong> Syncs all installed extensions via <code>SyncInstalledExtensions</code> and disables policy-blocked extensions via <code>chrome.management.setEnabled</code>.</li>
-          <li><strong>25-second watchdog:</strong> Pings content scripts across open tabs every 25 seconds to check script health.</li>
-        </ul>
-      </section>
-    </div>
-
-    <section class="card advanced-only">
-      <h2>Backend Microservice Topology <span class="badge green">10 Services + Pusher + Twilio</span></h2>
-      <p class="muted">
-        Rather than a single endpoint, the extension's service worker routes telemetry, policy,
-        categorization, and ML inference across ten dedicated GoGuardian domains (most sending
-        gzip-compressed JSON bodies):
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Client Name</th><th>Host</th><th>Primary Responsibility</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><code>ExtensionGateway</code></td><td><code>prod-ext-gateway.goguardian.com</code></td><td>Auth/session refresh, <code>/v1/policy</code>, feature flags, Pusher auth, bypass passwords, video metadata, extension sync, lesson plans, off-task ML, check-ins, explicit image model manifest</td></tr>
-            <tr><td><code>Zephyr</code></td><td><code>prod-zephyr.goguardian.com</code></td><td>Core browsing telemetry ingestion (<code>POST /v1/entities</code>) — tabs, titles, iframes, Docs titles, flagged terms</td></tr>
-            <tr><td><code>Panther</code></td><td><code>panther.goguardian.com</code></td><td>Real-time URL categorization (<code>POST /api/v2/categories</code>)</td></tr>
-            <tr><td><code>ExtScreenshots</code></td><td><code>screenshots.goguardian.com</code></td><td>Periodic activity snapshots &amp; teacher live-mode screenshots</td></tr>
-            <tr><td><code>Inquisition</code></td><td><code>inquisition.goguardian.com</code></td><td>Active classroom session polling (<code>GET /v3/ext/livemode</code> every 15s)</td></tr>
-            <tr><td><code>AIEventsIntakeService</code></td><td><code>ai-events-intake.goguardian.com</code></td><td>AI chatbot prompt/turn capture ingestion (<code>POST /v1/submit</code>)</td></tr>
-            <tr><td><code>BeaconGoFullpagePredictor</code></td><td><code>beacon-fullpage-predictor.goguardian.com</code></td><td>Full-page &amp; search/AI input analysis for student safety alerts</td></tr>
-            <tr><td><code>GoX3Predictor</code></td><td><code>prod-go-x3-predictor.goguardian.com</code></td><td>Smart Alerts page content classification (explicit, proxy, game)</td></tr>
-            <tr><td><code>CountVonCount</code></td><td><code>countvoncount.goguardian.com</code></td><td>Extension structured logs and operational metrics</td></tr>
-            <tr><td><code>Whiteboard</code></td><td><code>whiteboard.goguardian.com</code></td><td>Teacher whiteboard / checkup support service</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="muted" style="margin-top:0.75rem;">
-        Additional auxiliary hosts: <code>checkup.goguardian.com</code> (diagnostics),
-        <code>https://extension.goguardian/ping</code> (on-prem/proxy reachability check),
-        Pusher (cluster <code>goguardian</code> for live commands), and Twilio WebRTC
-        (<code>wss://sdkgw.&lt;region&gt;.twilio.com</code> for teacher video calls &amp; screen presentations).
-      </p>
-    </section>
-
-    <section class="card">
-      <h2>Explore Each Topic</h2>
-      <div class="grid-3">
+    <section class="card simple-only">
+      <h2>Questions Parents &amp; Students Can Ask Their School</h2>
+      <div class="grid-2">
         <div>
-          <h3><a href="/telemetry">1. Screens, Webcams &amp; Privacy &rarr;</a></h3>
-          <p class="muted">Screenshots, webcam previews, <code>about:blank</code> tabs + iframes, hardware profiling, and installed extensions.</p>
+          <h3>1. Is monitoring turned off at home?</h3>
+          <p class="muted">Ask whether filtering and screen monitoring are limited to school hours and school Wi-Fi, or if they run 24/7.</p>
         </div>
         <div>
-          <h3><a href="/ai-and-docs">2. AI Chatbots &amp; Google Docs &rarr;</a></h3>
-          <p class="muted">Prompt logging on 7 AI platforms, Google Docs text unwrapping, YouTube hooks, off-task AI, and image scanning.</p>
+          <h3>2. Which add-ons are installed?</h3>
+          <p class="muted">Schools often install several at once (a web filter, a classroom viewer, and a test blocker). Ask for the full list.</p>
         </div>
         <div>
-          <h3><a href="/filtering">3. Site Filtering &amp; Schedules &rarr;</a></h3>
-          <p class="muted">How websites are blocked, Google Translate proxy unwrapping, and how after-hours scheduling works.</p>
-        </div>
-      </div>
-      <div class="grid-3" style="margin-top:0.75rem;">
-        <div>
-          <h3><a href="/teacher-control">4. Teacher Live Control &rarr;</a></h3>
-          <p class="muted">3-second screen streaming, screen locks, forced tab closing, Meet auto-mute, and live screen annotations.</p>
+          <h3>3. What happens on personal devices?</h3>
+          <p class="muted">If a student signs into Chrome with a school email on a home computer, school add-ons can sync onto that personal profile.</p>
         </div>
         <div>
-          <h3><a href="/methodology">5. How This Info Was Obtained &rarr;</a></h3>
-          <p class="muted">Plain-English summary plus the complete offline ChromeOS Flex decryption &amp; forensic pipeline.</p>
-        </div>
-        <div>
-          <h3><a href="/extensions">0. All 23 Extensions (Triage) &rarr;</a></h3>
-          <p class="muted">Compare Securly, Lightspeed, Blocksi, Smoothwall, Bark, Dyknow, Impero, Proctorio, Honorlock &amp; more.</p>
-        </div>
-        <div>
-          <h3><a href="/scripts">6. GoGuardian Scripts &amp; IPC &rarr;</a></h3>
-          <p class="muted">Searchable reference table of every GoGuardian page script (<code>1.js</code>–<code>22.js</code>) and internal message channel.</p>
+          <h3>4. How long are logs and screenshots kept?</h3>
+          <p class="muted">Ask about retention periods for browsing history, keystroke alerts, AI prompts, and saved screenshots.</p>
         </div>
       </div>
     </section>
@@ -321,7 +261,7 @@
     <section class="card">
       <h2>Contact &amp; Feedback</h2>
       <p class="muted" style="margin:0;">
-        For general research questions, technical corrections, or documentation feedback, email
+        For research questions, corrections, or feedback, email
         <a href="mailto:goguardian@urashyl.dev">goguardian@urashyl.dev</a>.
         Source code &amp; issues:
         <a href="https://github.com/urashyl/goguardian" target="_blank" rel="noopener noreferrer">github.com/urashyl/goguardian</a>.

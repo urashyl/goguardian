@@ -36,33 +36,42 @@
 
   <main class="container">
     <section class="hero">
-      <h1>School Extension Ecosystem (23 Triaged)</h1>
-      <p>
+      <h1 class="simple-only">All 23 School Browser Add-Ons Checked</h1>
+      <h1 class="advanced-only">School Extension Ecosystem (23 Triaged)</h1>
+
+      <p class="simple-only">
+        Here is a plain-English list of <strong>23 school add-ons</strong> used to filter websites,
+        watch classroom screens, send safety alerts, or lock down tests. We have finished full
+        code checks on <strong>14</strong> of them so far, and done quick capability scans on the rest.
+      </p>
+      <p class="advanced-only">
         Static capability inventory across <strong>23 Chrome Manifest V3 extensions</strong> used in K–12
         schools for web filtering, student safety alerts, classroom screen monitoring, exam proctoring,
-        and single sign-on. <strong>14 extensions</strong> now have completed deep-dives (GoGuardian,
-        9 small extensions, and 4 medium extensions below); the remaining large/utility extensions are
-        triaged and ready for deep-dives.
+        and single sign-on. <strong>14 extensions</strong> have completed deep-dives (GoGuardian
+        <code>v4.1.249</code>, 9 small extensions, and 4 medium extensions below); the remaining 9
+        large/utility extensions are triaged and ready for deep-dives.
       </p>
+
       <p id="mode-hint" class="muted" style="margin-top:0.55rem;font-size:0.86rem;">
         Simple view active: plain-English summary for parents and students. Switch to Advanced for code-level proof.
       </p>
 
       <div class="stats">
-        <div class="stat"><div class="num" id="stat-total">23</div><div class="lbl">Extensions Triaged</div></div>
-        <div class="stat"><div class="num" id="stat-screen">-</div><div class="lbl">Screen Capture APIs</div></div>
-        <div class="stat"><div class="num" id="stat-ai">-</div><div class="lbl">AI Chatbot Hooks</div></div>
-        <div class="stat"><div class="num" id="stat-proctor">-</div><div class="lbl">Exam Lockdown / Proctor</div></div>
+        <div class="stat"><div class="num" id="stat-total">23</div><div class="lbl"><span class="simple-only">School Tools Checked</span><span class="advanced-only">Extensions Triaged</span></div></div>
+        <div class="stat"><div class="num" id="stat-screen">-</div><div class="lbl"><span class="simple-only">Can Watch Screens</span><span class="advanced-only">Screen Capture APIs</span></div></div>
+        <div class="stat"><div class="num" id="stat-ai">-</div><div class="lbl"><span class="simple-only">Watch AI Chatbots</span><span class="advanced-only">AI Chatbot Hooks</span></div></div>
+        <div class="stat"><div class="num" id="stat-proctor">-</div><div class="lbl"><span class="simple-only">Lock Down Tests</span><span class="advanced-only">Exam Lockdown / Proctor</span></div></div>
       </div>
     </section>
 
     <section class="card">
-      <h2>Filter &amp; Search Extensions</h2>
+      <h2 class="simple-only">Find a School Add-On</h2>
+      <h2 class="advanced-only">Filter &amp; Search Extensions</h2>
       <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:0.9rem;">
         <input
           id="ext-search"
           type="search"
-          placeholder="Search name, ID, permission, or domain (e.g. securly, desktopCapture, chatgpt)..."
+          placeholder="Search by name (e.g. Securly, GoGuardian, LockDown, Bark)..."
           style="flex:1 1 260px;padding:0.5rem 0.7rem;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface);color:var(--text);font:inherit;"
         />
         <select
@@ -70,26 +79,26 @@
           aria-label="Filter by category"
           style="padding:0.5rem 0.7rem;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface);color:var(--text);font:inherit;"
         >
-          <option value="all">All Categories</option>
-          <option value="Filtering">Filtering &amp; Safety</option>
-          <option value="Classroom">Classroom Management</option>
-          <option value="Exam Proctoring">Exam Proctoring</option>
-          <option value="Other">SSO / Telemetry / Device Trust</option>
+          <option value="all">All Types</option>
+          <option value="Filtering">Web Filters &amp; Safety</option>
+          <option value="Classroom">Classroom Viewers</option>
+          <option value="Exam Proctoring">Test Lockers</option>
+          <option value="Other">School Login &amp; Usage</option>
         </select>
       </div>
-      <p id="ext-count" class="muted" style="margin-bottom:0.75rem;font-size:0.86rem;">Loading extension inventory...</p>
+      <p id="ext-count" class="muted" style="margin-bottom:0.75rem;font-size:0.86rem;">Loading...</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Extension</th>
-              <th>Category</th>
+              <th>Type</th>
               <th class="simple-only">What It Can Do</th>
               <th class="advanced-only">Size &amp; Scripts</th>
               <th class="advanced-only">Key Permissions &amp; Capability Signals</th>
               <th class="advanced-only">Top Observed Domains</th>
-              <th>Status</th>
+              <th>Check Status</th>
             </tr>
           </thead>
           <tbody id="ext-tbody">
@@ -100,166 +109,165 @@
     </section>
 
     <section class="card">
-      <h2>Completed Medium-Extension Deep-Dives (4 Extensions)</h2>
-      <p class="muted">
-        Code-level findings from static inspection of <code>smoothwall_cloud</code>,
-        <code>lockdown_browser</code>, <code>lockdown_ap_classroom</code>, and <code>dyknow_cloud</code>.
+      <h2 class="simple-only">What We Found Inside 13 More School Add-Ons</h2>
+      <h2 class="advanced-only">Completed Deep-Dives: 4 Medium &amp; 9 Small Extensions</h2>
+      <p class="muted simple-only">
+        Plain-English summaries of what each tool actually does on a student's Chromebook or browser.
+        (For GoGuardian's full breakdown, see the pages in the top menu.)
       </p>
+      <p class="muted advanced-only">
+        Code-level findings from static inspection of 13 extensions alongside GoGuardian. Toggle
+        <strong>Simple</strong> for plain-English summaries.
+      </p>
+
       <div class="plain-list">
         <article class="parent-item" id="deep-dive-smoothwall_cloud">
-          <h3>Smoothwall Cloud Filter (<code>v3.2.7</code>)</h3>
-          <p>
-            Covers every webpage (including iframes) with a blank white overlay at load while scraping up
-            to 256 KB of raw page HTML every 5 seconds for weighted-phrase scanning. Does
-            <strong>not</strong> capture tab screenshots, but uploads gzipped access logs, triggers
-            safeguarding alerts, filters YouTube videos, and harvests private IP addresses via WebRTC.
+          <h3>Smoothwall Cloud Filter <code class="advanced-only">v3.2.7</code></h3>
+          <p class="simple-only">
+            Hides every webpage behind a blank white screen while it reads the text on the page to
+            decide if it should be blocked. It does <strong>not</strong> take screenshots of your screen,
+            but it logs every site you visit, alerts staff about concerning searches, filters YouTube,
+            and checks your home network address.
           </p>
-          <p class="tech-note advanced-only">
+          <p class="advanced-only">
             <code>content-script.js</code> (<code>*://*/*</code>, <code>all_frames: true</code>,
-            <code>document_start</code>) sends <code>outerHTML.substring(0, 256000)</code> every 5s;
-            Azure AppendBlob <code>log.gz</code> + Firestore <code>cldflt.rtlv</code> +
-            <code>com.smoothwall.chrome.bridge</code> + Qoria <code>127.0.0.1:5769</code>;
-            <code>views/block-page.js</code> has a <code>.innerHTML</code> XSS sink from <code>?data=</code>;
+            <code>document_start</code>) covers pages with <code>div#smoothwall-protect</code> and sends
+            up to 256 KB of <code>outerHTML</code> every 5s to <code>main.js</code> for
+            <code>weightedPhraseCategoriser</code>; <code>captureVisibleTab</code> is unused; uploads
+            gzipped NDJSON logs to Azure AppendBlob + Firestore <code>cldflt.rtlv</code>; harvests
+            private IPs via offscreen <code>RTCPeerConnection</code>; <code>views/block-page.js</code>
+            has a <code>.innerHTML</code> XSS sink from <code>?data=</code>;
             <code>FilterController._processRequest</code> allows YouTube requests with <code>tabId === -1</code>.
           </p>
         </article>
 
         <article class="parent-item" id="deep-dive-lockdown_browser">
-          <h3>LockDown Browser (<code>v0.4.93</code>) &amp; AP Classroom Edition (<code>v0.4.79</code>)</h3>
-          <p id="deep-dive-lockdown_ap_classroom">
-            ChromeOS exam lockdown extension: forces fullscreen, steals focus back on window switch,
-            blocks external monitors and VMs, disables all other non-allowlisted extensions, wipes
-            history and sets a black wallpaper, blocks OS screen recording using Widevine DRM, and
-            polls the clipboard every 3 seconds to catch screenshots.
+          <h3>LockDown Browser <code class="advanced-only">v0.4.93</code> &amp; AP Classroom Edition <code class="advanced-only">v0.4.79</code></h3>
+          <p id="deep-dive-lockdown_ap_classroom" class="simple-only">
+            Turns a Chromebook into a locked testing kiosk: forces full-screen mode, blocks switching
+            windows, turns off all other add-ons, blocks extra monitors, wipes your browsing history,
+            changes your wallpaper to black, blocks screen recording, and checks your clipboard every 3
+            seconds to catch screenshots.
           </p>
-          <p class="tech-note advanced-only">
-            <code>https://smc-service-cloud.respondus2.com/MONServer/chromebook/*.do</code>; Widevine DRM
-            (<code>com.widevine.alpha</code>) on hidden <code>&lt;video&gt;</code>; 3s
-            <code>navigator.clipboard.read()</code> for <code>image/png</code>; WebGL renderer VM check;
-            <code>0.4.93</code> adds ChromeOS dock/shelf mouse blocking, 8s <code>JSESSIONID</code>
-            storage check, PostHog OEM telemetry, and 52-partner OEM registry vs <code>0.4.79</code>
-            (<code>oem: true</code>, <code>index_code: "jb"</code>).
+          <p class="advanced-only">
+            ChromeOS-only; connects to <code>https://smc-service-cloud.respondus2.com/MONServer/chromebook/*.do</code>;
+            attaches Widevine DRM (<code>com.widevine.alpha</code>) to a hidden <code>&lt;video&gt;</code>
+            to block OS screen recording; wipes clipboard and polls <code>navigator.clipboard.read()</code>
+            every 3s for <code>image/png</code>; checks WebGL renderer for VMs; disables extensions via
+            <code>management.setEnabled</code>; <code>0.4.93</code> adds ChromeOS dock/shelf mouse-leave
+            blocking, 8s <code>JSESSIONID</code> storage check, PostHog OEM telemetry, and 52-partner OEM
+            registry vs <code>0.4.79</code> (<code>oem: true</code>, <code>index_code: "jb"</code>).
           </p>
         </article>
 
         <article class="parent-item" id="deep-dive-dyknow_cloud">
-          <h3>Dyknow Cloud (<code>v7.11.06.64</code>)</h3>
-          <p>
-            ChromeOS-only classroom monitor and continuous activity tracker: captures live tab
-            screenshots, records every visited URL and page title into a 5-day local cache with
-            hourly uploads even outside live teacher sessions, disables other extensions, locks
-            screens fullscreen, and can close or switch student tabs.
+          <h3>Dyknow Cloud <code class="advanced-only">v7.11.06.64</code></h3>
+          <p class="simple-only">
+            Lets teachers view live screenshots of your screen, lock your screen, and close or switch
+            your tabs. Even when no teacher is actively watching, it keeps recording every website
+            and page title you visit and uploads the history every hour.
           </p>
-          <p class="tech-note advanced-only">
-            <code>oauth.dyknow.me/oauth/authenticate</code> (passwordless email-only
-            <code>grant_type: .../tacet</code> + hardcoded Basic auth header in
-            <code>js/mjs/settings.js</code>); SignalR hubs on <code>api.dyknow.me</code>
-            (<code>switchboard</code>) &amp; <code>satellite*</code> (<code>broadcasthub</code>);
-            <code>captureVisibleTab</code> + <code>OffscreenCanvas</code> JPEG PUT to S3;
-            <code>activityCollector.js</code> uploads gzipped hourly batches.
+          <p class="advanced-only">
+            ChromeOS-only; <code>oauth.dyknow.me/oauth/authenticate</code> (passwordless email-only
+            <code>grant_type: .../tacet</code> + hardcoded Basic auth header in <code>js/mjs/settings.js</code>);
+            SignalR hubs on <code>api.dyknow.me</code> (<code>switchboard</code>) &amp;
+            <code>satellite*</code> (<code>broadcasthub</code>); <code>captureVisibleTab</code> +
+            <code>OffscreenCanvas</code> JPEG PUT to S3; <code>activityCollector.js</code> caches 5 days
+            locally and uploads gzipped hourly batches; <code>appBlock.js</code> disables extensions via
+            <code>management.setEnabled</code>.
           </p>
         </article>
-      </div>
-    </section>
 
-    <section class="card">
-      <h2>Completed Small-Extension Deep-Dives (9 Extensions)</h2>
-      <p class="muted">
-        Code-level findings from static inspection of all 9 small (&lt;450 KB JS) extensions. Toggle
-        <strong>Advanced</strong> in the top-right for exact APIs, endpoints, and filenames.
-      </p>
-      <div class="plain-list">
         <article class="parent-item" id="deep-dive-securly_filter_cws">
-          <h3>Securly for Chromebooks (<code>v3.0.7</code>)</h3>
-          <p>
-            Full-spectrum filtering and safety monitor: blocks sites via real-time <code>/broker</code>
-            lookups, hides pages with a pre-load overlay to prevent flash-of-content, monitors
-            keystrokes on configured sites (<em>Think Twice</em>) and Google Chat messages, inspects
-            social media POST bodies, and collects internal LAN IP (via WebRTC) and geolocation.
+          <h3>Securly for Chromebooks <code class="advanced-only">v3.0.7</code></h3>
+          <p class="simple-only">
+            Checks every website you visit against school blocklists, watches what you type into search
+            bars and Google Chat for concerning words, scans social media posts, filters YouTube, and
+            checks your location and home network address.
           </p>
-          <p class="tech-note advanced-only">
-            <code>securly.min.js</code> + 11 static &amp; 1 dynamic content script (<code>content13.min.js</code>);
-            fetches <code>http://cdn1.securly.com/config.json</code> &amp; <code>pmatch.json</code> over
-            plaintext HTTP with hardcoded AES keys (<code>"Th!nkTw!ce"</code>, <code>"SeCuRlY@321$"</code>);
-            WebRTC RFC1918 IP via <code>webrtc.html</code>; <code>/gchat</code>, <code>/thinktwice</code>,
-            <code>/flaggedSearches</code>, <code>/socialActivity</code>.
+          <p class="advanced-only">
+            <code>securly.min.js</code> + 11 static &amp; 1 dynamic content script
+            (<code>content13.min.js</code> pre-hide overlay); real-time <code>/broker</code> lookups +
+            IndexedDB SHA-1 lists; fetches <code>http://cdn1.securly.com/config.json</code> &amp;
+            <code>pmatch.json</code> over plaintext HTTP with hardcoded AES keys
+            (<code>"Th!nkTw!ce"</code>, <code>"SeCuRlY@321$"</code>); hooks <code>keypress</code>
+            (<code>content5.min.js</code>) and <code>chat.google.com</code> (<code>content10.min.js</code>);
+            WebRTC RFC1918 IP via <code>webrtc.html</code> + geolocation via <code>geolocation.html</code>.
           </p>
         </article>
 
         <article class="parent-item" id="deep-dive-lanschool_web_helper">
-          <h3>LanSchool Web Helper (<code>v9.2.0.2</code>)</h3>
-          <p>
-            Classroom helper that captures live tab screenshots, enforces URL block/allow lists,
-            closes incognito and <code>view-source:</code> tabs, mutes audible tabs, exits
-            Picture-in-Picture video, and runs a global keylogger across all frames to alert teachers
-            on banned words.
+          <h3>LanSchool Web Helper <code class="advanced-only">v9.2.0.2</code></h3>
+          <p class="simple-only">
+            Lets teachers take screenshots of your browser, block websites, close private tabs, mute
+            tab audio, stop floating video players, and records the keys you type on any page to alert
+            teachers if a banned word is typed.
           </p>
-          <p class="tech-note advanced-only">
+          <p class="advanced-only">
             <code>js/kl.js</code> (<code>&lt;all_urls&gt;</code>, <code>all_frames: true</code>,
             <code>match_about_blank: true</code>, <code>document_start</code>) logs keystrokes into a
             50-char ring buffer in <code>chrome.storage.local</code>; <code>js/tabThumbnail.js</code> uses
-            <code>captureVisibleTab</code> + <code>OffscreenCanvas</code>; Win/Mac relays via
+            <code>captureVisibleTab</code> + <code>OffscreenCanvas</code>; <code>js/pip.js</code> exits
+            PiP every 5s; <code>js/tabMute.js</code> mutes audible tabs every 2s; Win/Mac relays via
             <code>http://localhost:56797/History</code> &amp; <code>/WebLimit</code>.
           </p>
         </article>
 
         <article class="parent-item" id="deep-dive-bark_for_chrome">
-          <h3>Bark for Chrome (<code>v1.7.1</code>) &amp; Bark Watchdog (<code>v1.3.3</code>)</h3>
-          <p>
-            Pure monitoring (no site blocking): logs visited page URLs/titles, intercepts Google
-            Gemini AI prompts, captures Canva images and comment threads, and pairs with a dedicated
-            Watchdog extension to alert Bark if the student or browser disables or removes either
-            extension.
+          <h3>Bark for Chrome <code class="advanced-only">v1.7.1</code> &amp; Bark Watchdog <code class="advanced-only">v1.3.3</code></h3>
+          <p class="simple-only">
+            Does not block websites—instead it logs every page you visit, reads prompts you send to
+            Google Gemini AI, captures images and comments you view or write in Canva, and uses a
+            second helper add-on to alert Bark if you try to turn it off.
           </p>
-          <p class="tech-note advanced-only">
+          <p class="advanced-only">
             <code>monitor.js</code> injects MAIN-world <code>fetch</code>/<code>XHR</code> hooks on
             <code>gemini.google.com</code> (<code>StreamGenerate</code> <code>f.req</code>) and
             <code>canva.com</code> (<code>listvirtualfolder</code> + <code>PerformanceObserver</code>);
             posts to <code>https://urls.bark.us</code> with <code>X-Bark-Email</code>;
-            <code>watchdog.js</code> uses <code>chrome.management</code> to report to
-            <code>https://www.bark.us/connections/report-disposition</code>.
+            <code>watchdog.js</code> uses <code>chrome.management</code> to report disabled/removed Bark
+            extensions to <code>https://www.bark.us/connections/report-disposition</code>.
           </p>
         </article>
 
         <article class="parent-item" id="deep-dive-impero_edpro_mv3">
-          <h3>Education Pro Browser Extension MV3 (<code>v1.10.0.2</code>)</h3>
-          <p>
-            Scrapes the visible text of every webpage (including iframes) on load and URL changes,
-            sending it to a local desktop agent for keyword/content checking; can replace the page
-            HTML if blocked and forces SafeSearch on Google and EduFilter on YouTube.
+          <h3>Education Pro Browser Extension <code class="advanced-only">v1.10.0.2</code></h3>
+          <p class="simple-only">
+            Reads the visible text on every webpage you open and sends it to a background program on
+            the school computer to check for blocked words. It also forces SafeSearch on Google and
+            restricts YouTube.
           </p>
-          <p class="tech-note advanced-only">
+          <p class="advanced-only">
             <code>js/content_script.js</code> (<code>all_frames: true</code>, <code>document_start</code>)
             reads <code>document.documentElement.innerText</code> and sends <code>check-content</code>
-            over unencrypted <code>ws://localhost:30019</code>; forces <code>safe=active</code> and
-            <code>edufilter=...</code> via <code>webNavigation.onBeforeNavigate</code>.
+            over unencrypted <code>ws://localhost:30019</code>; replaces <code>innerHTML</code> on block;
+            forces <code>safe=active</code> and <code>edufilter=...</code> via
+            <code>webNavigation.onBeforeNavigate</code>.
           </p>
         </article>
 
         <article class="parent-item" id="deep-dive-lightspeed_insight">
-          <h3>Lightspeed Insight Agent (<code>v3.12.0</code>)</h3>
-          <p>
-            Analytics and time-on-task tracker (not a blocker or screen capturer): logs per-hour
-            active tab durations, clicks, keystrokes, scrolling, and video playback along with device
-            serial number and hostname.
+          <h3>Lightspeed Insight Agent <code class="advanced-only">v3.12.0</code></h3>
+          <p class="simple-only">
+            Tracks how long you spend on each website and whether you are actively clicking, typing,
+            scrolling, or watching a video. It does not block sites or take screenshots.
           </p>
-          <p class="tech-note advanced-only">
+          <p class="advanced-only">
             <code>js/user-interaction.js</code> reports <code>click</code>, <code>keyup</code>,
             <code>touchstart</code>, <code>scroll</code>, and 10s <code>&lt;video&gt;</code> heartbeats;
             posts to <code>https://agent.catchon.com/catcher/api/receive</code> (or
-            <code>ws://127.0.0.1:6542/websocket</code> on Win/Mac); queries Lightspeed Filter Agent
-            <code>ehnniokiiebpinnfegpkdlcamgdcaaje</code> via <code>scoreUrl</code>.
+            <code>ws://127.0.0.1:6542/websocket</code> on Win/Mac); collects device serial &amp; hostname;
+            queries Lightspeed Filter Agent <code>ehnniokiiebpinnfegpkdlcamgdcaaje</code> via <code>scoreUrl</code>.
           </p>
         </article>
 
         <article class="parent-item" id="deep-dive-contentkeeper_g3">
-          <h3>CK-Authenticator G3 (<code>v5.1</code>)</h3>
-          <p>
-            Network identity agent (no blocking or page scraping): identifies the logged-in student
-            email to an on-network ContentKeeper proxy appliance every 30 seconds and injects a
-            student hash token into web request headers.
+          <h3>CK-Authenticator G3 <code class="advanced-only">v5.1</code></h3>
+          <p class="simple-only">
+            Tells the school's network filter who is logged into the Chromebook every 30 seconds so the
+            network knows which student's rules to apply. It does not take screenshots or read pages.
           </p>
-          <p class="tech-note advanced-only">
+          <p class="advanced-only">
             <code>serviceWorker.js</code> + <code>ckenc.wasm</code> communicates over plaintext HTTP with
             <code>192.0.2.1</code> / <code>192.0.2.2</code> (<code>?get_ck_ip</code>,
             <code>?send_ck_ping</code>), handles HTTP 407 <code>onAuthRequired</code>, and appends
@@ -268,14 +276,15 @@
         </article>
 
         <article class="parent-item" id="deep-dive-assessment_assistant">
-          <h3>Assessment Assistant (<code>v25.530.0</code>)</h3>
-          <p>
-            Official Google ChromeOS locked-quiz helper (zero network calls): when triggered by a
-            locked Google Form, locks the window fullscreen, closes/discards other tabs, disables other
-            non-admin extensions, blocks YouTube clicks, and rejects if DevTools is open.
+          <h3>Assessment Assistant <code class="advanced-only">v25.530.0</code></h3>
+          <p class="simple-only">
+            Google's built-in tool for locked Google Forms quizzes: puts the quiz in full-screen,
+            closes other tabs, turns off other add-ons, and blocks YouTube links until you submit or
+            leave the quiz. It does not send data to any outside servers.
           </p>
-          <p class="tech-note advanced-only">
-            <code>externally_connectable</code> on <code>https://docs.google.com/forms/*</code>; uses
+          <p class="advanced-only">
+            Zero network calls; <code>externally_connectable</code> on
+            <code>https://docs.google.com/forms/*</code>; uses
             <code>windows.create({ state: "locked-fullscreen" })</code>, <code>management.setEnabled</code>,
             <code>devtools.js</code> check, and unlocks automatically if <code>webNavigation.onCommitted</code>
             leaves Google Forms.
@@ -283,12 +292,12 @@
         </article>
 
         <article class="parent-item" id="deep-dive-learnplatform_students">
-          <h3>LearnPlatform for Students (<code>v1.26</code>)</h3>
-          <p>
-            EdTech usage tracker: records how many minutes a student spends on district-approved
-            learning websites and sends usage summaries tied to the student's email every minute.
+          <h3>LearnPlatform for Students <code class="advanced-only">v1.26</code></h3>
+          <p class="simple-only">
+            Counts how many minutes you spend on school-approved learning websites (like math or
+            reading apps) and sends that usage time to the school along with your email.
           </p>
-          <p class="tech-note advanced-only">
+          <p class="advanced-only">
             Fetches domain allowlist from <code>app.learnplatform.com/api/chrome_extension/domains</code>,
             resolves <code>user_id</code> from <code>data.learnplatform.com/public/api/v1/processor/people</code>
             (not in <code>host_permissions</code>), and POSTs 1-minute <code>aggregations</code> to
@@ -299,26 +308,33 @@
     </section>
 
     <section class="card">
-      <h2>Enterprise-Only Extensions (Not on Public Web Store)</h2>
-      <p class="muted">
-        Several school filtering and classroom tools are distributed exclusively via private enterprise
-        Chrome update manifests (<code>HTTP 404</code> on the public Chrome Web Store) or require a
-        district-specific domain or appliance ID:
+      <h2 class="simple-only">Private School-Only Add-Ons</h2>
+      <h2 class="advanced-only">Enterprise-Only Extensions (Not on Public Web Store)</h2>
+      <p class="simple-only muted" style="margin:0;">
+        Some school districts use private versions of <strong>Lightspeed</strong>,
+        <strong>Securly</strong>, <strong>Linewize</strong>, or <strong>Hāpara</strong> that are sent
+        directly to that school's devices and are not publicly listed on the Chrome Web Store.
       </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Product</th><th>Extension ID(s)</th><th>Distribution Model</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>Lightspeed Filter Agent</strong></td><td><code>adkcpkpghahmbopkjchobieckeoaoeem</code></td><td>Private enterprise deployment (not on public Chrome Web Store)</td></tr>
-            <tr><td><strong>Lightspeed Classroom</strong></td><td><code>kkbmdgjggcdajckdlbngdjonpchpaiea</code> / <code>oabgjilkcpjhblbghejemfighgjhecjl</code></td><td>Private enterprise deployment (not on public Chrome Web Store)</td></tr>
-            <tr><td><strong>Securly Filter (Crextnaut)</strong></td><td><code>ckecmkbnoanpgplccmnoikfmpcdladkc</code></td><td>Per-school manifest: <code>https://crextnaut.securly.com/subscribers/&lt;domain&gt;/update-manifest.xml</code></td></tr>
-            <tr><td><strong>Securly Classroom</strong></td><td><code>jfbecfmiegcjddenjhlbhlikcbfmnafd</code></td><td>Self-hosted via district Securly update URL</td></tr>
-            <tr><td><strong>Linewize Connect / Classwize</strong></td><td><code>ifinpabiejbjobcphhaomiifjibpkjlf</code></td><td>Per-appliance download: <code>https://download.qoria.com/browser/&lt;APPLIANCE_ID&gt;</code></td></tr>
-            <tr><td><strong>Hāpara Highlights</strong></td><td><code>aceopacgaepdcelohobicpffbbejnfac</code></td><td>Per-district manifest: <code>https://extension.hapara.com/extension/updates/&lt;student-domain&gt;</code></td></tr>
-          </tbody>
-        </table>
+      <div class="advanced-only">
+        <p class="muted">
+          These extensions return <code>HTTP 404</code> on the public Chrome Web Store or use
+          per-district / per-appliance update manifests:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Product</th><th>Extension ID(s)</th><th>Distribution Model</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Lightspeed Filter Agent</strong></td><td><code>adkcpkpghahmbopkjchobieckeoaoeem</code></td><td>Private enterprise deployment (not on public Chrome Web Store)</td></tr>
+              <tr><td><strong>Lightspeed Classroom</strong></td><td><code>kkbmdgjggcdajckdlbngdjonpchpaiea</code> / <code>oabgjilkcpjhblbghejemfighgjhecjl</code></td><td>Private enterprise deployment (not on public Chrome Web Store)</td></tr>
+              <tr><td><strong>Securly Filter (Crextnaut)</strong></td><td><code>ckecmkbnoanpgplccmnoikfmpcdladkc</code></td><td>Per-school manifest: <code>https://crextnaut.securly.com/subscribers/&lt;domain&gt;/update-manifest.xml</code></td></tr>
+              <tr><td><strong>Securly Classroom</strong></td><td><code>jfbecfmiegcjddenjhlbhlikcbfmnafd</code></td><td>Self-hosted via district Securly update URL</td></tr>
+              <tr><td><strong>Linewize Connect / Classwize</strong></td><td><code>ifinpabiejbjobcphhaomiifjibpkjlf</code></td><td>Per-appliance download: <code>https://download.qoria.com/browser/&lt;APPLIANCE_ID&gt;</code></td></tr>
+              <tr><td><strong>Hāpara Highlights</strong></td><td><code>aceopacgaepdcelohobicpffbbejnfac</code></td><td>Per-district manifest: <code>https://extension.hapara.com/extension/updates/&lt;student-domain&gt;</code></td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   </main>
@@ -338,14 +354,29 @@
       const countEl = document.getElementById("ext-count");
 
       const CAP_LABELS = {
-        screen_capture: "Screen Capture",
-        webcam_mic: "Camera / Mic",
-        network_filtering: "Web Filtering",
-        dom_injection: "Page Modification",
-        ai_monitoring: "AI Chat Monitoring",
-        docs_youtube: "Docs / YouTube",
-        device_identity: "Device / User IDs",
-        lockdown_proctor: "Exam Lockdown",
+        screen_capture: "Watches screen",
+        webcam_mic: "Camera / mic",
+        network_filtering: "Blocks sites",
+        dom_injection: "Reads/changes pages",
+        ai_monitoring: "Watches AI chats",
+        docs_youtube: "Checks Docs / YouTube",
+        device_identity: "Identifies device",
+        lockdown_proctor: "Locks tests",
+      };
+
+      const SIMPLE_CATS = {
+        "Filtering & Classroom": "Filter & Classroom",
+        "Filtering & Monitoring": "Web Filter",
+        "Filtering & Auth": "Network Filter",
+        "Safety & Monitoring": "Safety Alert",
+        "Safety & Classroom": "Safety & Classroom",
+        "Classroom Management": "Classroom Viewer",
+        "Exam Proctoring": "Test Locker",
+        "License Helper": "License Helper",
+        "SSO & Portal": "School Login",
+        "SSO & Telemetry": "School Login",
+        "EdTech Telemetry": "App Usage Tracker",
+        "Device Trust": "Device Check",
       };
 
       let allData = [];
@@ -379,7 +410,7 @@
           return hay.includes(q);
         });
 
-        countEl.textContent = `Showing ${rows.length} of ${allData.length} triaged extensions`;
+        countEl.textContent = `Showing ${rows.length} of ${allData.length} school add-ons`;
         if (rows.length === 0) {
           tbody.innerHTML = '<tr><td colspan="5" class="muted">No extensions match that filter.</td></tr>';
           return;
@@ -389,7 +420,7 @@
           const caps = Object.keys(it.capabilities || {});
           const simpleCaps = caps.length
             ? caps.map((k) => `<span class="badge">${esc(CAP_LABELS[k] || k)}</span>`).join(" ")
-            : '<span class="muted">Minimal / Helper</span>';
+            : '<span class="muted">Helper only</span>';
           const perms = (it.permissions || []).slice(0, 6).map((p) => `<code>${esc(p)}</code>`).join(", ")
             + ((it.permissions || []).length > 6 ? ` <span class="muted">+${it.permissions.length - 6}</span>` : "");
           const capDetail = caps.map((k) => `<code>${esc(k)}</code>`).join(" ");
@@ -400,12 +431,13 @@
             ? "/telemetry"
             : `#deep-dive-${it.slug === "bark_watchdog" ? "bark_for_chrome" : it.slug}`;
           const statusBadge = isDeep
-            ? `<a href="${deepHref}" class="badge green">Deep-Dive Complete</a>`
-            : `<span class="badge amber">Basic Triage</span>`;
+            ? `<a href="${deepHref}" class="badge green"><span class="simple-only">Full Check Done</span><span class="advanced-only">Deep-Dive Complete</span></a>`
+            : `<span class="badge amber"><span class="simple-only">Quick Scan</span><span class="advanced-only">Basic Triage</span></span>`;
+          const simpleCat = SIMPLE_CATS[it.category] || it.category;
 
           return `<tr>
-            <td><strong>${esc(it.name)}</strong><br><span class="muted" style="font-size:0.82rem;"><code>${esc(it.id || it.slug)}</code> &bull; v${esc(it.version)}</span></td>
-            <td>${esc(it.category)}</td>
+            <td><strong>${esc(it.name)}</strong><div class="advanced-only muted" style="font-size:0.82rem;"><code>${esc(it.id || it.slug)}</code> &bull; v${esc(it.version)}</div></td>
+            <td><span class="simple-only">${esc(simpleCat)}</span><span class="advanced-only">${esc(it.category)}</span></td>
             <td class="simple-only">${simpleCaps}</td>
             <td class="advanced-only">${kb} KB JS<br><span class="muted" style="font-size:0.82rem;">${it.js_file_count} files &bull; ${it.content_scripts_count} CS</span></td>
             <td class="advanced-only">${perms || '<span class="muted">None</span>'}${capDetail ? `<div style="margin-top:0.3rem;">${capDetail}</div>` : ""}</td>
@@ -426,7 +458,7 @@
           render();
         })
         .catch(() => {
-          countEl.textContent = "Failed to load extensions_data.json.";
+          countEl.textContent = "Failed to load extension list.";
           tbody.innerHTML = '<tr><td colspan="5" class="muted">Could not load extension data.</td></tr>';
         });
 
