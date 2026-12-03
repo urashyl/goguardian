@@ -42,14 +42,15 @@
       <p class="simple-only">
         Here is a plain-English list of <strong>23 school add-ons</strong> used to filter websites,
         watch classroom screens, send safety alerts, or lock down tests. We have finished full
-        code checks on <strong>14</strong> of them so far, and done quick capability scans on the rest.
+        code checks on <strong>19</strong> of them so far, and done quick capability scans on the
+        4 remaining login/device helpers.
       </p>
       <p class="advanced-only">
         Static capability inventory across <strong>23 Chrome Manifest V3 extensions</strong> used in K–12
         schools for web filtering, student safety alerts, classroom screen monitoring, exam proctoring,
-        and single sign-on. <strong>14 extensions</strong> have completed deep-dives (GoGuardian
-        <code>v4.1.249</code>, 9 small extensions, and 4 medium extensions below); the remaining 9
-        large/utility extensions are triaged and ready for deep-dives.
+        and single sign-on. <strong>19 extensions</strong> have completed code-level deep-dives
+        (GoGuardian <code>v4.1.249</code>, 4 major suites, 4 medium extensions, and 9 small extensions);
+        only 4 SSO/utility helpers remain at basic triage.
       </p>
 
       <p id="mode-hint" class="muted" style="margin-top:0.55rem;font-size:0.86rem;">
@@ -109,18 +110,98 @@
     </section>
 
     <section class="card">
-      <h2 class="simple-only">What We Found Inside 13 More School Add-Ons</h2>
-      <h2 class="advanced-only">Completed Deep-Dives: 4 Medium &amp; 9 Small Extensions</h2>
+      <h2 class="simple-only">What We Found Inside 18 More School Add-Ons</h2>
+      <h2 class="advanced-only">Completed Deep-Dives: 4 Major, 4 Medium &amp; 9 Small Extensions</h2>
       <p class="muted simple-only">
         Plain-English summaries of what each tool actually does on a student's Chromebook or browser.
         (For GoGuardian's full breakdown, see the pages in the top menu.)
       </p>
       <p class="muted advanced-only">
-        Code-level findings from static inspection of 13 extensions alongside GoGuardian. Toggle
+        Code-level findings from static inspection of 18 extensions alongside GoGuardian. Toggle
         <strong>Simple</strong> for plain-English summaries.
       </p>
 
       <div class="plain-list">
+        <article class="parent-item" id="deep-dive-blocksi_enterprise">
+          <h3>Blocksi Enterprise Edition <code class="advanced-only">v4.9.25</code></h3>
+          <p class="simple-only">
+            Filters websites, watches your screen, lets teachers lock screens or start video calls, and
+            reads text on pages—even sending screenshots of pages to an AI service to decide whether to
+            block them. It also checks for web proxies, blocks Facebook/Instagram chat, and looks up
+            your location and home IP address.
+          </p>
+          <p class="advanced-only">
+            Socket.IO (<code>wss://k8s-ws-lb.blocksi.net</code>) + LiveKit + WebRTC TURN (hardcoded
+            <code>blocksi</code>/<code>blocksi</code>); hardcoded API keys &amp; Basic Auth
+            (<code>URLs_Classifier:Titeuf_2025</code>) to <code>api.blocksi.net/v2/url-classifier-llm</code>
+            which receives <code>captureVisibleTab</code> screenshots (<code>image_uri</code>);
+            <code>getDisplayMedia</code> re-prompts up to 50 times; <code>proxyProbe_contentScript.js</code>
+            hooks <code>Element.prototype.attachShadow</code> in <code>MAIN</code> world;
+            <code>webChatTransport_contentScript.js</code> hooks <code>WebSocket</code>/<code>fetch</code>/<code>XHR</code>;
+            <code>http://ip-api.com</code> + offscreen WebRTC local IP harvesting.
+          </p>
+        </article>
+
+        <article class="parent-item" id="deep-dive-impero_backdrop_mv3">
+          <h3>Impero Backdrop <code class="advanced-only">v4.0.291 / v4.0.286</code></h3>
+          <p id="deep-dive-impero_backdrop_alt" class="simple-only">
+            Logs every key you type across all websites, checks every open tab once a second, and
+            takes a screenshot every 15 seconds to run text-recognition (OCR) on what is on your screen.
+            If it spots a flagged word, it uploads up to 5 screenshots and the page text to staff, and
+            can also stream live video of your screen.
+          </p>
+          <p class="advanced-only">
+            Hardcoded static <code>Authorization: "Bearer 0xBADC0FFEE"</code> across all
+            <code>/devices/*</code> API calls; <code>js/content_script.js</code> logs every
+            <code>keyup</code> + <code>activeElement.value</code> + <code>innerText</code> across
+            <code>&lt;all_urls&gt;</code>; <code>ViewedWordMonitor</code> captures active tab every 15s
+            and runs <code>tesseract-core-simd.wasm.js</code> OCR in <code>offscreen.js</code>;
+            <code>TwinSource</code> polls all tabs every 1s; PeerJS (15 fps) &amp; Twilio Video (24 fps)
+            screen streaming; <code>sharescreen.js</code> auto-clicks <code>#share</code> in
+            <code>nagscreen=true</code> mode.
+          </p>
+        </article>
+
+        <article class="parent-item" id="deep-dive-honorlock">
+          <h3>Honorlock <code class="advanced-only">v6.83.0.0</code></h3>
+          <p class="simple-only">
+            Watches your screen and webcam during online tests, logs every website you visit, reads
+            your full list of installed browser add-ons, wipes your test-session history, blocks
+            copy/paste and printing, closes Microsoft Teams calls, and specifically checks if you are
+            using AI browsers like ChatGPT Atlas or Perplexity Comet.
+          </p>
+          <p class="advanced-only">
+            Privileged bridge to <code>app.honorlock.com</code> (<code>desktopCapture</code>,
+            <code>contentSettings.camera</code>, Document PiP); <code>webRequest.onCompleted</code> logs
+            every visited host; <code>management.getAll()</code> exfiltrates extension inventory;
+            <code>history.deleteRange()</code> wipes exam history; <code>BrowserDetector</code> detects
+            OpenAI ChatGPT Atlas (1&times;1 hidden <code>chatgpt.com</code> tabs), Perplexity Comet
+            (extension IDs), Chrome Built-in AI (<code>window.ai</code>), and Vivaldi;
+            <code>teams_call_detector.js</code> proxies <code>RTCPeerConnection</code> and closes Teams
+            tabs; uses wildcard <code>window.postMessage(..., "*")</code>.
+          </p>
+        </article>
+
+        <article class="parent-item" id="deep-dive-proctorio">
+          <h3>Secure Exam Proctor (Proctorio) <code class="advanced-only">v1.5.26163.72</code></h3>
+          <p class="simple-only">
+            Records your screen, webcam, and microphone during exams and runs on-device face, gaze, and
+            head-movement tracking. It checks your computer's CPU, memory, USB drives, and extra
+            monitors, deletes downloads of its own code, disables itself if developer tools open, and
+            turns off website security protections while running.
+          </p>
+          <p class="advanced-only">
+            Obfuscated <code>Uint8Array</code> endpoints (<code>*.proctor.io</code>,
+            <code>telemetry.proctorcollect.com/c</code>) + localhost companion WS; 3 WASM binaries
+            disguised as <code>.svg</code> files (<code>q17m.svg</code>, <code>b1m1.svg</code>,
+            <code>t00t.svg</code>) loaded via <code>onnxruntime-web</code> for face/gaze/head-pose ML;
+            DNR rule <code>148</code> strips <code>Content-Security-Policy</code> &amp;
+            <code>X-Frame-Options</code> on all <code>https://*</code> frames and injects
+            <code>X-Proctorio</code>; detects CRX Viewer &amp; DevTools, deletes self-downloads, and calls
+            <code>uninstallSelf()</code> on <code>403</code>.
+          </p>
+        </article>
+
         <article class="parent-item" id="deep-dive-smoothwall_cloud">
           <h3>Smoothwall Cloud Filter <code class="advanced-only">v3.2.7</code></h3>
           <p class="simple-only">
@@ -429,7 +510,7 @@
           const isDeep = it.analysis_status === "Deep-Dive Complete";
           const deepHref = it.slug === "goguardian"
             ? "/telemetry"
-            : `#deep-dive-${it.slug === "bark_watchdog" ? "bark_for_chrome" : it.slug}`;
+            : `#deep-dive-${it.slug === "bark_watchdog" ? "bark_for_chrome" : it.slug === "impero_backdrop_alt" ? "impero_backdrop_mv3" : it.slug}`;
           const statusBadge = isDeep
             ? `<a href="${deepHref}" class="badge green"><span class="simple-only">Full Check Done</span><span class="advanced-only">Deep-Dive Complete</span></a>`
             : `<span class="badge amber"><span class="simple-only">Quick Scan</span><span class="advanced-only">Basic Triage</span></span>`;
