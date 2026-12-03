@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Extensions — Student Tracking Explained</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <div>
+          <span class="brand-title">Student Tracking Explained</span>
+          <span class="brand-sub">What school monitoring, filtering &amp; proctoring extensions see and control</span>
+        </div>
+      </a>
+      <div class="topbar-right">
+        <nav class="nav" aria-label="Documentation sections">
+          <a href="/">Overview</a>
+          <a href="/extensions">All Extensions</a>
+          <a href="/telemetry">Screens &amp; Privacy</a>
+          <a href="/ai-and-docs">AI &amp; Docs</a>
+          <a href="/filtering">Filtering</a>
+          <a href="/teacher-control">Teacher Control</a>
+          <a href="/methodology">How We Know</a>
+          <a href="/scripts">GG Scripts</a>
+        </nav>
+        <div class="mode-switch" role="group" aria-label="Reading mode">
+          <button type="button" data-mode="simple" class="active" aria-pressed="true">Simple</button>
+          <button type="button" data-mode="advanced" aria-pressed="false">Advanced</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>School Extension Ecosystem (23 Triaged)</h1>
+      <p>
+        Static capability inventory across <strong>23 Chrome Manifest V3 extensions</strong> used in K–12
+        schools for web filtering, student safety alerts, classroom screen monitoring, exam proctoring,
+        and single sign-on. <strong>10 extensions</strong> now have completed deep-dives (GoGuardian
+        plus 9 small extensions below); the remaining 13 medium/large extensions are triaged and ready
+        for one-by-one deep-dives.
+      </p>
+      <p id="mode-hint" class="muted" style="margin-top:0.55rem;font-size:0.86rem;">
+        Simple view active: plain-English summary for parents and students. Switch to Advanced for code-level proof.
+      </p>
+
+      <div class="stats">
+        <div class="stat"><div class="num" id="stat-total">23</div><div class="lbl">Extensions Triaged</div></div>
+        <div class="stat"><div class="num" id="stat-screen">-</div><div class="lbl">Screen Capture APIs</div></div>
+        <div class="stat"><div class="num" id="stat-ai">-</div><div class="lbl">AI Chatbot Hooks</div></div>
+        <div class="stat"><div class="num" id="stat-proctor">-</div><div class="lbl">Exam Lockdown / Proctor</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Filter &amp; Search Extensions</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:0.9rem;">
+        <input
+          id="ext-search"
+          type="search"
+          placeholder="Search name, ID, permission, or domain (e.g. securly, desktopCapture, chatgpt)..."
+          style="flex:1 1 260px;padding:0.5rem 0.7rem;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface);color:var(--text);font:inherit;"
+        />
+        <select
+          id="ext-cat"
+          aria-label="Filter by category"
+          style="padding:0.5rem 0.7rem;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface);color:var(--text);font:inherit;"
+        >
+          <option value="all">All Categories</option>
+          <option value="Filtering">Filtering &amp; Safety</option>
+          <option value="Classroom">Classroom Management</option>
+          <option value="Exam Proctoring">Exam Proctoring</option>
+          <option value="Other">SSO / Telemetry / Device Trust</option>
+        </select>
+      </div>
+      <p id="ext-count" class="muted" style="margin-bottom:0.75rem;font-size:0.86rem;">Loading extension inventory...</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Extension</th>
+              <th>Category</th>
+              <th class="simple-only">What It Can Do</th>
+              <th class="advanced-only">Size &amp; Scripts</th>
+              <th class="advanced-only">Key Permissions &amp; Capability Signals</th>
+              <th class="advanced-only">Top Observed Domains</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="ext-tbody">
+            <tr><td colspan="5" class="muted">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Completed Small-Extension Deep-Dives (9 Extensions)</h2>
+      <p class="muted">
+        Code-level findings from static inspection of all 9 small (&lt;450 KB JS) extensions. Toggle
+        <strong>Advanced</strong> in the top-right for exact APIs, endpoints, and filenames.
+      </p>
+      <div class="plain-list">
+        <article class="parent-item" id="deep-dive-securly_filter_cws">
+          <h3>Securly for Chromebooks (<code>v3.0.7</code>)</h3>
+          <p>
+            Full-spectrum filtering and safety monitor: blocks sites via real-time <code>/broker</code>
+            lookups, hides pages with a pre-load overlay to prevent flash-of-content, monitors
+            keystrokes on configured sites (<em>Think Twice</em>) and Google Chat messages, inspects
+            social media POST bodies, and collects internal LAN IP (via WebRTC) and geolocation.
+          </p>
+          <p class="tech-note advanced-only">
+            <code>securly.min.js</code> + 11 static &amp; 1 dynamic content script (<code>content13.min.js</code>);
+            fetches <code>http://cdn1.securly.com/config.json</code> &amp; <code>pmatch.json</code> over
+            plaintext HTTP with hardcoded AES keys (<code>"Th!nkTw!ce"</code>, <code>"SeCuRlY@321$"</code>);
+            WebRTC RFC1918 IP via <code>webrtc.html</code>; <code>/gchat</code>, <code>/thinktwice</code>,
+            <code>/flaggedSearches</code>, <code>/socialActivity</code>.
+          </p>
+        </article>
+
+        <article class="parent-item" id="deep-dive-lanschool_web_helper">
+          <h3>LanSchool Web Helper (<code>v9.2.0.2</code>)</h3>
+          <p>
+            Classroom helper that captures live tab screenshots, enforces URL block/allow lists,
+            closes incognito and <code>view-source:</code> tabs, mutes audible tabs, exits
+            Picture-in-Picture video, and runs a global keylogger across all frames to alert teachers
+            on banned words.
+          </p>
+          <p class="tech-note advanced-only">
+            <code>js/kl.js</code> (<code>&lt;all_urls&gt;</code>, <code>all_frames: true</code>,
+            <code>match_about_blank: true</code>, <code>document_start</code>) logs keystrokes into a
+            50-char ring buffer in <code>chrome.storage.local</code>; <code>js/tabThumbnail.js</code> uses
+            <code>captureVisibleTab</code> + <code>OffscreenCanvas</code>; Win/Mac relays via
+            <code>http://localhost:56797/History</code> &amp; <code>/WebLimit</code>.
+          </p>
+        </article>
+
+        <article class="parent-item" id="deep-dive-bark_for_chrome">
+          <h3>Bark for Chrome (<code>v1.7.1</code>) &amp; Bark Watchdog (<code>v1.3.3</code>)</h3>
+          <p>
+            Pure monitoring (no site blocking): logs visited page URLs/titles, intercepts Google
+            Gemini AI prompts, captures Canva images and comment threads, and pairs with a dedicated
+            Watchdog extension to alert Bark if the student or browser disables or removes either
+            extension.
+          </p>
+          <p class="tech-note advanced-only">
+            <code>monitor.js</code> injects MAIN-world <code>fetch</code>/<code>XHR</code> hooks on
+            <code>gemini.google.com</code> (<code>StreamGenerate</code> <code>f.req</code>) and
+            <code>canva.com</code> (<code>listvirtualfolder</code> + <code>PerformanceObserver</code>);
+            posts to <code>https://urls.bark.us</code> with <code>X-Bark-Email</code>;
+            <code>watchdog.js</code> uses <code>chrome.management</code> to report to
+            <code>https://www.bark.us/connections/report-disposition</code>.
+          </p>
+        </article>
+
+        <article class="parent-item" id="deep-dive-impero_edpro_mv3">
+          <h3>Education Pro Browser Extension MV3 (<code>v1.10.0.2</code>)</h3>
+          <p>
+            Scrapes the visible text of every webpage (including iframes) on load and URL changes,
+            sending it to a local desktop agent for keyword/content checking; can replace the page
+            HTML if blocked and forces SafeSearch on Google and EduFilter on YouTube.
+          </p>
+          <p class="tech-note advanced-only">
+            <code>js/content_script.js</code> (<code>all_frames: true</code>, <code>document_start</code>)
+            reads <code>document.documentElement.innerText</code> and sends <code>check-content</code>
+            over unencrypted <code>ws://localhost:30019</code>; forces <code>safe=active</code> and
+            <code>edufilter=...</code> via <code>webNavigation.onBeforeNavigate</code>.
+          </p>
+        </article>
+
+        <article class="parent-item" id="deep-dive-lightspeed_insight">
+          <h3>Lightspeed Insight Agent (<code>v3.12.0</code>)</h3>
+          <p>
+            Analytics and time-on-task tracker (not a blocker or screen capturer): logs per-hour
+            active tab durations, clicks, keystrokes, scrolling, and video playback along with device
+            serial number and hostname.
+          </p>
+          <p class="tech-note advanced-only">
+            <code>js/user-interaction.js</code> reports <code>click</code>, <code>keyup</code>,
+            <code>touchstart</code>, <code>scroll</code>, and 10s <code>&lt;video&gt;</code> heartbeats;
+            posts to <code>https://agent.catchon.com/catcher/api/receive</code> (or
+            <code>ws://127.0.0.1:6542/websocket</code> on Win/Mac); queries Lightspeed Filter Agent
+            <code>ehnniokiiebpinnfegpkdlcamgdcaaje</code> via <code>scoreUrl</code>.
+          </p>
+        </article>
+
+        <article class="parent-item" id="deep-dive-contentkeeper_g3">
+          <h3>CK-Authenticator G3 (<code>v5.1</code>)</h3>
+          <p>
+            Network identity agent (no blocking or page scraping): identifies the logged-in student
+            email to an on-network ContentKeeper proxy appliance every 30 seconds and injects a
+            student hash token into web request headers.
+          </p>
+          <p class="tech-note advanced-only">
+            <code>serviceWorker.js</code> + <code>ckenc.wasm</code> communicates over plaintext HTTP with
+            <code>192.0.2.1</code> / <code>192.0.2.2</code> (<code>?get_ck_ip</code>,
+            <code>?send_ck_ping</code>), handles HTTP 407 <code>onAuthRequired</code>, and appends
+            <code>ck={ckIDHash}</code> to <code>User-Agent</code> via <code>onBeforeSendHeaders</code>.
+          </p>
+        </article>
+
+        <article class="parent-item" id="deep-dive-assessment_assistant">
+          <h3>Assessment Assistant (<code>v25.530.0</code>)</h3>
+          <p>
+            Official Google ChromeOS locked-quiz helper (zero network calls): when triggered by a
+            locked Google Form, locks the window fullscreen, closes/discards other tabs, disables other
+            non-admin extensions, blocks YouTube clicks, and rejects if DevTools is open.
+          </p>
+          <p class="tech-note advanced-only">
+            <code>externally_connectable</code> on <code>https://docs.google.com/forms/*</code>; uses
+            <code>windows.create({ state: "locked-fullscreen" })</code>, <code>management.setEnabled</code>,
+            <code>devtools.js</code> check, and unlocks automatically if <code>webNavigation.onCommitted</code>
+            leaves Google Forms.
+          </p>
+        </article>
+
+        <article class="parent-item" id="deep-dive-learnplatform_students">
+          <h3>LearnPlatform for Students (<code>v1.26</code>)</h3>
+          <p>
+            EdTech usage tracker: records how many minutes a student spends on district-approved
+            learning websites and sends usage summaries tied to the student's email every minute.
+          </p>
+          <p class="tech-note advanced-only">
+            Fetches domain allowlist from <code>app.learnplatform.com/api/chrome_extension/domains</code>,
+            resolves <code>user_id</code> from <code>data.learnplatform.com/public/api/v1/processor/people</code>
+            (not in <code>host_permissions</code>), and POSTs 1-minute <code>aggregations</code> to
+            <code>ep.learnplatform.com</code> with <code>LearnPlatform-ContainsUserId: "true"</code>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Enterprise-Only Extensions (Not on Public Web Store)</h2>
+      <p class="muted">
+        Several school filtering and classroom tools are distributed exclusively via private enterprise
+        Chrome update manifests (<code>HTTP 404</code> on the public Chrome Web Store) or require a
+        district-specific domain or appliance ID:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Product</th><th>Extension ID(s)</th><th>Distribution Model</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Lightspeed Filter Agent</strong></td><td><code>adkcpkpghahmbopkjchobieckeoaoeem</code></td><td>Private enterprise deployment (not on public Chrome Web Store)</td></tr>
+            <tr><td><strong>Lightspeed Classroom</strong></td><td><code>kkbmdgjggcdajckdlbngdjonpchpaiea</code> / <code>oabgjilkcpjhblbghejemfighgjhecjl</code></td><td>Private enterprise deployment (not on public Chrome Web Store)</td></tr>
+            <tr><td><strong>Securly Filter (Crextnaut)</strong></td><td><code>ckecmkbnoanpgplccmnoikfmpcdladkc</code></td><td>Per-school manifest: <code>https://crextnaut.securly.com/subscribers/&lt;domain&gt;/update-manifest.xml</code></td></tr>
+            <tr><td><strong>Securly Classroom</strong></td><td><code>jfbecfmiegcjddenjhlbhlikcbfmnafd</code></td><td>Self-hosted via district Securly update URL</td></tr>
+            <tr><td><strong>Linewize Connect / Classwize</strong></td><td><code>ifinpabiejbjobcphhaomiifjibpkjlf</code></td><td>Per-appliance download: <code>https://download.qoria.com/browser/&lt;APPLIANCE_ID&gt;</code></td></tr>
+            <tr><td><strong>Hāpara Highlights</strong></td><td><code>aceopacgaepdcelohobicpffbbejnfac</code></td><td>Per-district manifest: <code>https://extension.hapara.com/extension/updates/&lt;student-domain&gt;</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>MIT Licensed &bull; <a href="https://github.com/urashyl/goguardian" target="_blank" rel="noopener noreferrer">GitHub</a> &bull; Contact: <a href="mailto:goguardian@urashyl.dev">goguardian@urashyl.dev</a></span>
+    <span id="rust-status" class="badge">Checking Rust backend...</span>
+  </footer>
+
+  <script src="/app.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      const tbody = document.getElementById("ext-tbody");
+      const searchEl = document.getElementById("ext-search");
+      const catEl = document.getElementById("ext-cat");
+      const countEl = document.getElementById("ext-count");
+
+      const CAP_LABELS = {
+        screen_capture: "Screen Capture",
+        webcam_mic: "Camera / Mic",
+        network_filtering: "Web Filtering",
+        dom_injection: "Page Modification",
+        ai_monitoring: "AI Chat Monitoring",
+        docs_youtube: "Docs / YouTube",
+        device_identity: "Device / User IDs",
+        lockdown_proctor: "Exam Lockdown",
+      };
+
+      let allData = [];
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, (c) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[c]));
+      }
+
+      function matchesCategory(cat, filterVal) {
+        if (filterVal === "all") return true;
+        if (filterVal === "Filtering") return cat.includes("Filtering") || cat.includes("Safety");
+        if (filterVal === "Classroom") return cat.includes("Classroom");
+        if (filterVal === "Exam Proctoring") return cat === "Exam Proctoring";
+        return !cat.includes("Filtering") && !cat.includes("Safety") && !cat.includes("Classroom") && cat !== "Exam Proctoring";
+      }
+
+      function render() {
+        const q = (searchEl.value || "").trim().toLowerCase();
+        const catVal = catEl.value;
+        const rows = allData.filter((item) => {
+          if (!matchesCategory(item.category || "", catVal)) return false;
+          if (!q) return true;
+          const hay = [
+            item.name, item.slug, item.id, item.category,
+            ...(item.permissions || []),
+            ...(item.top_domains || []),
+            ...Object.keys(item.capabilities || {}),
+          ].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+
+        countEl.textContent = `Showing ${rows.length} of ${allData.length} triaged extensions`;
+        if (rows.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" class="muted">No extensions match that filter.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = rows.map((it) => {
+          const caps = Object.keys(it.capabilities || {});
+          const simpleCaps = caps.length
+            ? caps.map((k) => `<span class="badge">${esc(CAP_LABELS[k] || k)}</span>`).join(" ")
+            : '<span class="muted">Minimal / Helper</span>';
+          const perms = (it.permissions || []).slice(0, 6).map((p) => `<code>${esc(p)}</code>`).join(", ")
+            + ((it.permissions || []).length > 6 ? ` <span class="muted">+${it.permissions.length - 6}</span>` : "");
+          const capDetail = caps.map((k) => `<code>${esc(k)}</code>`).join(" ");
+          const domains = (it.top_domains || []).slice(0, 4).map((d) => `<code>${esc(d)}</code>`).join(", ") || "-";
+          const kb = ((it.js_bytes || 0) / 1024).toFixed(1);
+          const isDeep = it.analysis_status === "Deep-Dive Complete";
+          const deepHref = it.slug === "goguardian"
+            ? "/telemetry"
+            : `#deep-dive-${it.slug === "bark_watchdog" ? "bark_for_chrome" : it.slug}`;
+          const statusBadge = isDeep
+            ? `<a href="${deepHref}" class="badge green">Deep-Dive Complete</a>`
+            : `<span class="badge amber">Basic Triage</span>`;
+
+          return `<tr>
+            <td><strong>${esc(it.name)}</strong><br><span class="muted" style="font-size:0.82rem;"><code>${esc(it.id || it.slug)}</code> &bull; v${esc(it.version)}</span></td>
+            <td>${esc(it.category)}</td>
+            <td class="simple-only">${simpleCaps}</td>
+            <td class="advanced-only">${kb} KB JS<br><span class="muted" style="font-size:0.82rem;">${it.js_file_count} files &bull; ${it.content_scripts_count} CS</span></td>
+            <td class="advanced-only">${perms || '<span class="muted">None</span>'}${capDetail ? `<div style="margin-top:0.3rem;">${capDetail}</div>` : ""}</td>
+            <td class="advanced-only">${domains}</td>
+            <td>${statusBadge}</td>
+          </tr>`;
+        }).join("");
+      }
+
+      fetch("/extensions_data.json")
+        .then((r) => r.json())
+        .then((data) => {
+          allData = data;
+          document.getElementById("stat-total").textContent = String(data.length);
+          document.getElementById("stat-screen").textContent = String(data.filter((d) => d.capabilities?.screen_capture).length);
+          document.getElementById("stat-ai").textContent = String(data.filter((d) => d.capabilities?.ai_monitoring).length);
+          document.getElementById("stat-proctor").textContent = String(data.filter((d) => d.capabilities?.lockdown_proctor).length);
+          render();
+        })
+        .catch(() => {
+          countEl.textContent = "Failed to load extensions_data.json.";
+          tbody.innerHTML = '<tr><td colspan="5" class="muted">Could not load extension data.</td></tr>';
+        });
+
+      searchEl.addEventListener("input", render);
+      catEl.addEventListener("change", render);
+    })();
+  </script>
+</body>
+</html>

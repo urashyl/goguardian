@@ -8,7 +8,7 @@ use std::thread;
 use std::time::Duration;
 
 const HEALTH_JSON: &str = r#"{"status":"ok","service":"goguardian-docs","backend":"rust"}"#;
-const META_JSON: &str = r#"{"extension_version":"4.1.246","manifest_version":3,"content_scripts":22,"microservices":10,"ai_adapters":7,"pusher_channel_types":6}"#;
+const META_JSON: &str = r#"{"extension_version":"4.1.249","manifest_version":3,"content_scripts":23,"microservices":10,"ai_adapters":7,"pusher_channel_types":6,"triaged_extensions":23}"#;
 
 #[derive(Debug, PartialEq, Eq)]
 enum Route {
@@ -34,6 +34,7 @@ fn resolve_route(raw_target: &str) -> Route {
         }
         "/methodology" | "/methodology.html" => Route::StaticFile("methodology.html".to_string()),
         "/scripts" | "/scripts.html" => Route::StaticFile("scripts.html".to_string()),
+        "/extensions" | "/extensions.html" => Route::StaticFile("extensions.html".to_string()),
         other => {
             let trimmed = other.trim_start_matches('/');
             if trimmed.is_empty() || !is_safe_relative_path(trimmed) {
@@ -291,6 +292,10 @@ mod tests {
             resolve_route("/scripts"),
             Route::StaticFile("scripts.html".into())
         );
+        assert_eq!(
+            resolve_route("/extensions"),
+            Route::StaticFile("extensions.html".into())
+        );
     }
 
     #[test]
@@ -318,6 +323,10 @@ mod tests {
         assert_eq!(
             resolve_route("/scripts/"),
             Route::StaticFile("scripts.html".into())
+        );
+        assert_eq!(
+            resolve_route("/extensions/"),
+            Route::StaticFile("extensions.html".into())
         );
         assert_eq!(resolve_route("/api/health/"), Route::ApiHealth);
         assert_eq!(resolve_route("///"), Route::StaticFile("index.html".into()));

@@ -1,0 +1,1380 @@
+[
+  {
+    "slug": "assessment_assistant",
+    "id": "gndmhdcefbhlchkhipcnnbkcmicncehk",
+    "name": "Assessment Assistant",
+    "version": "25.530.0",
+    "manifest_version": 3,
+    "category": "Exam Proctoring",
+    "analysis_status": "Deep-Dive Complete",
+    "js_file_count": 3,
+    "js_bytes": 35976,
+    "total_files": 6,
+    "total_bytes": 37080,
+    "permissions": [
+      "management",
+      "storage",
+      "tabs",
+      "webNavigation",
+      "lockWindowFullscreenPrivate",
+      "enterprise.platformKeys"
+    ],
+    "host_permissions": [],
+    "content_scripts_count": 1,
+    "all_urls_access": false,
+    "has_oauth2": false,
+    "externally_connectable_matches": [
+      "https://docs.google.com/forms/*"
+    ],
+    "capabilities": {
+      "docs_youtube": [
+        "docs.google.com",
+        "youtube.com"
+      ],
+      "device_identity": [
+        "enterprise.platformKeys"
+      ],
+      "lockdown_proctor": [
+        "lockWindowFullscreenPrivate"
+      ]
+    },
+    "top_domains": [
+      "www.youtube.com"
+    ]
+  },
+  {
+    "slug": "bark_for_chrome",
+    "id": "jcocgejjjlnfddlhpbecfapicaajdibb",
+    "name": "Bark for Chrome",
+    "version": "1.7.1",
+    "manifest_version": 3,
+    "category": "Safety & Monitoring",
+    "analysis_status": "Deep-Dive Complete",
+    "js_file_count": 3,
+    "js_bytes": 22509,
+    "total_files": 7,
+    "total_bytes": 28600,
+    "permissions": [
+      "tabs",
+      "identity",
+      "identity.email",
+      "scripting"
+    ],
+    "host_permissions": [
+      "https://gemini.google.com/*",
+      "https://*.canva.com/*",
+      "https://urls.bark.us/*"
+    ],
+    "content_scripts_count": 1,
+    "all_urls_access": false,
+    "has_oauth2": false,
+    "externally_connectable_matches": [],
+    "capabilities": {
+      "dom_injection": [
+        "chrome.scripting",
+        "executeScript",
+        "MutationObserver"
+      ],
+      "ai_monitoring": [
+        "gemini.google.com"
+      ],
+      "device_identity": [
+        "getProfileUserInfo"
+      ]
+    },
+    "top_domains": [
+      "urls.bark.us",
+      "www.bark.us",
+      "www.canva.com"
+    ]
+  },
+  {
+    "slug": "bark_watchdog",
+    "id": "agknpiliocimoiokabdfecmgilemoich",
+    "name": "Bark for Chrome Watchdog",
+    "version": "1.3.3",
+    "manifest_version": 3,
+    "category": "Safety & Monitoring",
+    "analysis_status": "Deep-Dive Complete",
+    "js_file_count": 2,
+    "js_bytes": 2684,
+    "total_files": 6,
+    "total_bytes": 8367,
+    "permissions": [
+      "identity",
+      "identity.email",
+      "management"
+    ],
+    "host_permissions": [],
+    "content_scripts_count": 0,
+    "all_urls_access": false,
+    "has_oauth2": false,
+    "externally_connectable_matches": [],
+    "capabilities": {
+      "device_identity": [
+        "getProfileUserInfo"
+      ]
+    },
+    "top_domains": [
+      "www.bark.us"
+    ]
+  },
+  {
+    "slug": "blocksi_enterprise",
+    "id": "ghlpmldmjjhmdgmneoaibbegkjjbonbk",
+    "name": "Blocksi Enterprise Edition",
+    "version": "4.9.25",
+    "manifest_version": 3,
+    "category": "Filtering & Classroom",
+    "analysis_status": "Basic Triage Complete",
+    "js_file_count": 57,
+    "js_bytes": 44095807,
+    "total_files": 170,
+    "total_bytes": 52480199,
+    "permissions": [
+      "tabs",
+      "activeTab",
+      "storage",
+      "webRequest",
+      "declarativeNetRequest",
+      "identity",
+      "identity.email",
+      "alarms",
+      "nativeMessaging",
+      "webNavigation",
+      "management",
+      "geolocation",
+      "history",
+      "offscreen",
+      "webRequestBlocking",
+      "idle",
+      "system.display",
+      "notifications",
+      "enterprise.deviceAttributes",
+      "bookmarks",
+      "tabGroups",
+      "scripting"
+    ],
+    "host_permissions": [
+      "<all_urls>"
+    ],
+    "content_scripts_count": 5,
+    "all_urls_access": true,
+    "has_oauth2": false,
+    "externally_connectable_matches": [
+      "https://student.blocksi.net/*",
+      "https://student.staging.blocksi.net/*"
+    ],
+    "capabilities": {
+      "screen_capture": [
+        "getDisplayMedia",
+        "captureVisibleTab"
+      ],
+      "webcam_mic": [
+        "getUserMedia",
+        "enumerateDevices",
+        "mediaDevices"
+      ],
+      "network_filtering": [
+        "webRequest",
+        "declarativeNetRequest",
+        "webRequestBlocking",
+        "onBeforeRequest"
+      ],
+      "dom_injection": [
+        "chrome.scripting",
+        "executeScript",
+        "onbeforeunload",
+        "MutationObserver"
+      ],
+      "docs_youtube": [
+        "docs.google.com",
+        "youtube.com"
+      ],
+      "device_identity": [
+        "enterprise.deviceAttributes",
+        "nativeMessaging",
+        "system.display",
+        "getProfileUserInfo"
+      ]
+    },
+    "top_domains": [
+      "www.youtube.com",
+      "api.blocksi.net",
+      "log.blocksi.net",
+      "service.blocksi.net",
+      "student.blocksi.net",
+      "wss://livekit.prod.blocksi.net",
+      "api.ipify.org",
+      "api2.blocksi.net",
+      "arxiv.org",
+      "capportal.blocksi.net"
+    ]
+  },
+  {
+    "slug": "clever_cws",
+    "id": "nopfnnpnopgmcnkjchnlpomggcdjfepo",
+    "name": "Clever",
+    "version": "1.20.0",
+    "manifest_version": 3,
+    "category": "SSO & Portal",
+    "analysis_status": "Basic Triage Complete",
+    "js_file_count": 7,
+    "js_bytes": 5401628,
+    "total_files": 25,
+    "total_bytes": 10856278,
+    "permissions": [
+      "activeTab",
+      "cookies",
+      "tabs",
+      "storage",
+      "scripting"
+    ],
+    "host_permissions": [
+      "*://*/*"
+    ],
+    "content_scripts_count": 3,
+    "all_urls_access": false,
+    "has_oauth2": false,
+    "externally_connectable_matches": [
+      "https://clever.com/*"
+    ],
+    "capabilities": {
+      "dom_injection": [
+        "chrome.scripting",
+        "executeScript",
+        "MutationObserver"
+      ]
+    },
+    "top_domains": [
+      "assets.clever.com",
+      "clever.com",
+      "lockbox.clever.com",
+      "a11y-guidelines.orange.com",
+      "registry.npmjs.org",
+      "twitter.com",
+      "aka.ms",
+      "clever.github.io",
+      "code.google.com",
+      "jison.org"
+    ]
+  },
+  {
+    "slug": "clever_plus",
+    "id": "dikiaagfielfbnbbopidjjagldjopbpa",
+    "name": "Clever Plus",
+    "version": "1.20.0",
+    "manifest_version": 3,
+    "category": "SSO & Telemetry",
+    "analysis_status": "Basic Triage Complete",
+    "js_file_count": 7,
+    "js_bytes": 5549646,
+    "total_files": 25,
+    "total_bytes": 11000389,
+    "permissions": [
+      "activeTab",
+      "cookies",
+      "tabs",
+      "storage",
+      "scripting",
+      "enterprise.deviceAttributes",
+      "gcm",
+      "identity",
+      "identity.email",
+      "idle"
+    ],
+    "host_permissions": [
+      "*://*/*"
+    ],
+    "content_scripts_count": 3,
+    "all_urls_access": false,
+    "has_oauth2": false,
+    "externally_connectable_matches": [
+      "https://clever.com/*"
+    ],
+    "capabilities": {
+      "dom_injection": [
+        "chrome.scripting",
+        "executeScript",
+        "MutationObserver"
+      ],
+      "device_identity": [
+        "enterprise.deviceAttributes",
+        "getProfileUserInfo"
+      ]
+    },
+    "top_domains": [
+      "assets.clever.com",
+      "clever.com",
+      "lockbox.clever.com",
+      "a11y-guidelines.orange.com",
+      "registry.npmjs.org",
+      "twitter.com",
+      "aka.ms",
+      "clever.github.io",
+      "code.google.com",
+      "jison.org"
+    ]
+  },
+  {
+    "slug": "contentkeeper_g3",
+    "id": "odoanpnonilogofggaohhkdkdgbhdljp",
+    "name": "CK-Authenticator G3",
+    "version": "5.1",
+    "manifest_version": 3,
+    "category": "Filtering & Auth",
+    "analysis_status": "Deep-Dive Complete",
+    "js_file_count": 4,
+    "js_bytes": 29797,
+    "total_files": 11,
+    "total_bytes": 210429,
+    "permissions": [
+      "webRequest",
+      "webRequestBlocking",
+      "identity",
+      "identity.email"
+    ],
+    "host_permissions": [
+      "<all_urls>"
+    ],
+    "content_scripts_count": 0,
+    "all_urls_access": true,
+    "has_oauth2": false,
+    "externally_connectable_matches": [],
+    "capabilities": {
+      "network_filtering": [
+        "webRequest",
+        "webRequestBlocking"
+      ],
+      "device_identity": [
+        "getProfileUserInfo"
+      ]
+    },
+    "top_domains": []
+  },
+  {
+    "slug": "dyknow_cloud",
+    "id": "kmpjlilnemjciohjckjadmgmicoldglf",
+    "name": "Dyknow Cloud",
+    "version": "7.11.06.64",
+    "manifest_version": 3,
+    "category": "Classroom Management",
+    "analysis_status": "Basic Triage Complete",
+    "js_file_count": 224,
+    "js_bytes": 3087287,
+    "total_files": 311,
+    "total_bytes": 9622484,
+    "permissions": [
+      "alarms",
+      "management",
+      "webNavigation",
+      "activeTab",
+      "identity",
+      "identity.email",
+      "enterprise.deviceAttributes",
+      "storage",
+      "tabs",
+      "unlimitedStorage",
+      "desktopCapture",
+      "system.memory",
+      "system.display",
+      "<all_urls>",
+      "https://accounts.google.com/*",
+      "https://www.googleapis.com/*",
+      "https://oauth.dydev.me/*",
+      "https://api.dydev.me/*",
+      "https://satellite01.dydev.me/*",
+      "action"
+    ],
+    "host_permissions": [
+      "<all_urls>"
+    ],
+    "content_scripts_count": 0,
+    "all_urls_access": true,
+    "has_oauth2": true,
+    "externally_connectable_matches": [],
+    "capabilities": {
+      "screen_capture": [
+        "desktopCapture",
+        "chooseDesktopMedia",
+        "captureVisibleTab"
+      ],
+      "webcam_mic": [
+        "getUserMedia"
+      ],
+      "dom_injection": [
+        "MutationObserver"
+      ],
+      "docs_youtube": [
+        "youtube.com"
+      ],
+      "device_identity": [
+        "enterprise.deviceAttributes",
+        "system.memory",
+        "system.display",
+        "getProfileUserInfo",
+        "getAuthToken"
+      ]
+    },
+    "top_domains": [
+      "www.zearn.com",
+      "www.facebook.com",
+      "www.youtube.com",
+      "www.offtask.com",
+      "www.google.com",
+      "facebook.com",
+      "studentontask.com",
+      "www.khanacademy.org",
+      "www.reddit.com",
+      "www.cnn.com"
+    ]
+  },
+  {
+    "slug": "endpoint_verification",
+    "id": "callobklhcbilhphinckomhgkigmfocg",
+    "name": "Endpoint Verification",
+    "version": "1.140.0",
+    "manifest_version": 3,
+    "category": "Device Trust",
+    "analysis_status": "Basic Triage Complete",
+    "js_file_count": 6,
+    "js_bytes": 2147154,
+    "total_files": 38,
+    "total_bytes": 3003359,
+    "permissions": [
+      "cookies",
+      "idle",
+      "nativeMessaging",
+      "storage",
+      "alarms",
+      "enterprise.deviceAttributes",
+      "enterprise.platformKeys",
+      "gcm",
+      "identity",
+      "identity.email",
+      "platformKeys",
+      "enterprise.reportingPrivate",
+      "offscreen"
+    ],
+    "host_permissions": [
+      "*://*.google.com/*"
+    ],
+    "content_scripts_count": 0,
+    "all_urls_access": false,
+    "has_oauth2": true,
+    "externally_connectable_matches": [],
+    "capabilities": {
+      "device_identity": [
+        "enterprise.deviceAttributes",
+        "enterprise.platformKeys",
+        "nativeMessaging",
+        "getProfileUserInfo",
+        "getAuthToken"
+      ]
+    },
+    "top_domains": [
+      "support.google.com",
+      "accounts.google.com",
+      "dl.google.com",
+      "play.google.com",
+      "secureconnect-pa.mtls.clients6.google.com",
+      "autopush-secureconnect-pa-googleapis.mtls.sandbox.google.com",
+      "my.opera.com",
+      "paulirish.com",
+      "secureconnect-pa.clients6.google.com",
+      "secureconnect-pa.corp.google.com"
+    ]
+  },
+  {
+    "slug": "goguardian",
+    "id": "",
+    "name": "GoGuardian",
+    "version": "4.1.249",
+    "manifest_version": 3,
+    "category": "Filtering & Classroom",
+    "analysis_status": "Deep-Dive Complete",
+    "js_file_count": 32,
+    "js_bytes": 11106640,
+    "total_files": 97,
+    "total_bytes": 11929518,
+    "permissions": [
+      "activeTab",
+      "alarms",
+      "background",
+      "enterprise.deviceAttributes",
+      "identity",
+      "identity.email",
+      "idle",
+      "management",
+      "nativeMessaging",
+      "notifications",
+      "offscreen",
+      "scripting",
+      "storage",
+      "system.cpu",
+      "system.memory",
+      "tabs",
+      "unlimitedStorage",
+      "webNavigation",
+      "webRequest",
+      "webRequestBlocking"
+    ],
+    "host_permissions": [
+      "<all_urls>"
+    ],
+    "content_scripts_count": 22,
+    "all_urls_access": true,
+    "has_oauth2": true,
+    "externally_connectable_matches": [
+      "https://staging-student.goguardian.com/*",
+      "https://student.goguardian.com/*",
+      "https://extension.goguardian/*",
+      "https://staging-checkup.goguardian.com/*",
+      "https://checkup.goguardian.com/*"
+    ],
+    "capabilities": {
+      "screen_capture": [
+        "captureVisibleTab",
+        "getDisplayMedia"
+      ],
+      "webcam_mic": [
+        "getUserMedia",
+        "enumerateDevices",
+        "mediaDevices"
+      ],
+      "network_filtering": [
+        "webRequest",
+        "webRequestBlocking",
+        "onBeforeRequest"
+      ],
+      "dom_injection": [
+        "chrome.scripting",
+        "executeScript",
+        "insertCSS",
+        "MutationObserver",
+        "onbeforeunload"
+      ],
+      "ai_monitoring": [
+        "chatgpt.com",
+        "openai.com",
+        "gemini.google.com",
+        "copilot.microsoft.com"
+      ],
+      "docs_youtube": [
+        "docs.google.com",
+        "youtube.com",
+        "_docs_force_html_by_ext"
+      ],
+      "device_identity": [
+        "enterprise.deviceAttributes",
+        "nativeMessaging",
+        "system.cpu",
+        "system.memory",
+        "getProfileUserInfo",
+        "getAuthToken"
+      ]
+    },
+    "top_domains": [
+      "static.goguardian.com",
+      "www.twilio.com",
+      "accounts.google.com",
+      "ant.design",
+      "blocked.com-default.ws",
+      "blocked.goguardian.com",
+      "docs.google.com",
+      "js.pusher.com",
+      "staging-blocked.goguardian.com",
+      "twilio.com"
+    ]
+  },
+  {
+    "slug": "goguardian_license",
+    "id": "gnpfhaodofmphcbcekgbfmamihemjihg",
+    "name": "GoGuardian License",
+    "version": "5.0.0.0",
+    "manifest_version": 3,
+    "category": "License Helper",
+    "analysis_status": "Basic Triage Complete",
+    "js_file_count": 0,
+    "js_bytes": 0,
+    "total_files": 5,
+    "total_bytes": 5973,
+    "permissions": [],
+    "host_permissions": [],
+    "content_scripts_count": 0,
+    "all_urls_access": false,
+    "has_oauth2": false,
+    "externally_connectable_matches": [],
+    "capabilities": {},
+    "top_domains": []
+  },
+  {
+    "slug": "honorlock",
+    "id": "hnbmpkmhjackfpkpcbapafmpepgmmddc",
+    "name": "Honorlock",
+    "version": "6.83.0.0",
+    "manifest_version": 3,
+    "category": "Exam Proctoring",
+    "analysis_status": "Basic Triage Complete",
+    "js_file_count": 74,
+    "js_bytes": 9165952,
+    "total_files": 132,
+    "total_bytes": 10686554,
+    "permissions": [
+      "desktopCapture",
+      "tabs",
+      "system.display",
+      "storage",
+      "webNavigation",
+      "contentSettings",
+      "scripting",
+      "management",
+      "history",
+      "webRequest",
+      "offscreen"
+    ],
+    "host_permissions": [
+      "<all_urls>"
+    ],
+    "content_scripts_count": 21,
+    "all_urls_access": true,
+    "has_oauth2": false,
+    "externally_connectable_matches": [
+      "*://app.honorlock.com/*",
+      "*://*.app.honorlock.com/*"
+    ],
+    "capabilities": {
+      "screen_capture": [
+        "desktopCapture",
+        "captureVisibleTab",
+        "chooseDesktopMedia",
+        "getDisplayMedia"
+      ],
+      "webcam_mic": [
+        "getUserMedia",
+        "enumerateDevices",
+        "mediaDevices"
+      ],
+      "network_filtering": [
+        "webRequest"
+      ],
+      "dom_injection": [
+        "chrome.scripting",
+        "executeScript",
+        "insertCSS",
+        "MutationObserver"
+      ],
+      "ai_monitoring": [
+        "chatgpt.com"
+      ],
+      "device_identity": [
+        "system.display"
+      ],
+      "lockdown_proctor": [
+        "contentSettings",
+        "browsingData"
+      ]
+    },
+    "top_domains": [
+      "app.honorlock.com",
+      "honorlock.kb.help",
+      "honorlock.com",
+      "jquery.com",
+      "jquery.org",
+      "prep.honorlock.com",
+      "cli.vuejs.org",
+      "localforage.github.io",
+      "mozilla.github.io",
+      "ned.im"
+    ]
+  },
+  {
+    "slug": "impero_backdrop_alt",
+    "id": "jjpmjccpemllnmgiaojaocgnakpmfgjg",
+    "name": "Impero Backdrop MV3",
+    "version": "4.0.286",
+    "manifest_version": 3,
+    "category": "Safety & Classroom",
+    "analysis_status": "Basic Triage Complete",
+    "js_file_count": 14,
+    "js_bytes": 8763264,
+    "total_files": 200,
+    "total_bytes": 13380914,
+    "permissions": [
+      "identity",
+      "identity.email",
+      "contextMenus",
+      "storage",
+      "offscreen",
+      "enterprise.deviceAttributes",
+      "bookmarks",
+      "tabs",
+      "activeTab",
+      "unlimitedStorage",
+      "webNavigation",
+      "notifications",
+      "downloads",
+      "desktopCapture",
+      "system.display"
+    ],
+    "host_permissions": [
+      "<all_urls>"
+    ],
+    "content_scripts_count": 1,
+    "all_urls_access": true,
+    "has_oauth2": false,
+    "externally_connectable_matches": [],
+    "capabilities": {
+      "screen_capture": [
+        "desktopCapture",
+        "chooseDesktopMedia",
+        "getDisplayMedia",
+        "captureVisibleTab"
+      ],
+      "webcam_mic": [
+        "getUserMedia",
+        "enumerateDevices",
+        "mediaDevices"
+      ],
+      "device_identity": [
+        "enterprise.deviceAttributes",
+        "system.display",
+        "system.cpu",
+        "getProfileUserInfo"
+      ]
+    },
+    "top_domains": [
+      "twilio.com",
+      "www.twilio.com",
+      "api.global.backdrop.cloud"
+    ]
+  },
+  {
+    "slug": "impero_backdrop_mv3",
+    "id": "hjeagcldjlfoggeeejanglbnfpfnbajj",
+    "name": "Impero Backdrop MV3",
+    "version": "4.0.291",
+    "manifest_version": 3,
+    "category": "Safety & Classroom",
+    "analysis_status": "Basic Triage Complete",
+    "js_file_count": 14,
+    "js_bytes": 8768975,
+    "total_files": 200,
+    "total_bytes": 13288443,
+    "permissions": [
+      "identity",
+      "identity.email",
+      "contextMenus",
+      "storage",
+      "offscreen",
+      "enterprise.deviceAttributes",
+      "bookmarks",
+      "tabs",
+      "activeTab",
+      "unlimitedStorage",
+      "webNavigation",
+      "notifications",
+      "downloads",
+      "desktopCapture",
+      "system.display"
+    ],
+    "host_permissions": [
+      "<all_urls>"
+    ],
+    "content_scripts_count": 1,
+    "all_urls_access": true,
+    "has_oauth2": false,
+    "externally_connectable_matches": [],
+    "capabilities": {
+      "screen_capture": [
+        "desktopCapture",
+        "chooseDesktopMedia",
+        "getDisplayMedia",
+        "captureVisibleTab"
+      ],
+      "webcam_mic": [
+        "getUserMedia",
+        "enumerateDevices",
+        "mediaDevices"
+      ],
+      "device_identity": [
+        "enterprise.deviceAttributes",
+        "system.display",
+        "system.cpu",
+        "getProfileUserInfo"
+      ]
+    },
+    "top_domains": [
+      "twilio.com",
+      "www.twilio.com",
+      "api.global.backdrop.cloud"
+    ]
+  },
+  {
+    "slug": "impero_edpro_mv3",
+    "id": "jmbpophoikplmainbalhodlgkkmogkmp",
+    "name": "Education Pro Browser Extension MV3",
+    "version": "1.10.0.2",
+    "manifest_version": 3,
+    "category": "Classroom Management",
+    "analysis_status": "Deep-Dive Complete",
+    "js_file_count": 2,
+    "js_bytes": 5845,
+    "total_files": 14,
+    "total_bytes": 59109,
+    "permissions": [
+      "storage",
+      "activeTab",
+      "tabs",
+      "webNavigation"
+    ],
+    "host_permissions": [
+      "<all_urls>"
+    ],
+    "content_scripts_count": 1,
+    "all_urls_access": true,
+    "has_oauth2": false,
+    "externally_connectable_matches": [],
+    "capabilities": {},
+    "top_domains": []
+  },
+  {
+    "slug": "lanschool_web_helper",
+    "id": "honjcnefekfnompampcpmcdadibmjhlk",
+    "name": "LanSchool Web Helper",
+    "version": "9.2.0.2",
+    "manifest_version": 3,
+    "category": "Classroom Management",
+    "analysis_status": "Deep-Dive Complete",
+    "js_file_count": 17,
+    "js_bytes": 90559,
+    "total_files": 43,
+    "total_bytes": 173200,
+    "permissions": [
+      "tabs",
+      "activeTab",
+      "webNavigation",
+      "webRequest",
+      "webRequestBlocking",
+      "scripting",
+      "storage"
+    ],
+    "host_permissions": [
+      "<all_urls>"
+    ],
+    "content_scripts_count": 3,
+    "all_urls_access": true,
+    "has_oauth2": false,
+    "externally_connectable_matches": [],
+    "capabilities": {
+      "screen_capture": [
+        "captureVisibleTab"
+      ],
+      "network_filtering": [
+        "webRequest",
+        "webRequestBlocking",
+        "onBeforeRequest"
+      ],
+      "dom_injection": [
+        "chrome.scripting",
+        "executeScript",
+        "insertCSS"
+      ]
+    },
+    "top_domains": [
+      "www.gden.com",
+      "www.lanschool.com"
+    ]
+  },
+  {
+    "slug": "learnplatform_students",
+    "id": "ncbofnhmmfffmcdmbjfaigepkgmjnlne",
+    "name": "LearnPlatform for Students",
+    "version": "1.26",
+    "manifest_version": 3,
+    "category": "EdTech Telemetry",
+    "analysis_status": "Deep-Dive Complete",
+    "js_file_count": 2,
+    "js_bytes": 156554,
+    "total_files": 51,
+    "total_bytes": 265710,
+    "permissions": [
+      "alarms",
+      "tabs",
+      "storage",
+      "identity",
+      "identity.email",
+      "idle"
+    ],
+    "host_permissions": [
+      "https://app.learnplatform.com/*",
+      "https://ep.learnplatform.com/*"
+    ],
+    "content_scripts_count": 0,
+    "all_urls_access": false,
+    "has_oauth2": false,
+    "externally_connectable_matches": [],
+    "capabilities": {
+      "device_identity": [
+        "getProfileUserInfo"
+      ]
+    },
+    "top_domains": [
+      "app.learnplatform.com",
+      "data.learnplatform.com",
+      "ep.learnplatform.com"
+    ]
+  },
+  {
+    "slug": "lightspeed_insight",
+    "id": "njdniclgegijdcdliklgieicanpmcngj",
+    "name": "Lightspeed Insight Agent",
+    "version": "3.12.0",
+    "manifest_version": 3,
+    "category": "Filtering & Monitoring",
+    "analysis_status": "Deep-Dive Complete",
+    "js_file_count": 9,
+    "js_bytes": 67794,
+    "total_files": 27,
+    "total_bytes": 98082,
+    "permissions": [
+      "storage",
+      "identity",
+      "identity.email",
+      "tabs",
+      "enterprise.deviceAttributes",
+      "alarms"
+    ],
+    "host_permissions": [
+      "https://development-agent.catchon.com/",
+      "https://staging-agent.catchon.com/",
+      "https://my.catchon.com/",
+      "https://agent.catchon.com/"
+    ],
+    "content_scripts_count": 1,
+    "all_urls_access": true,
+    "has_oauth2": false,
+    "externally_connectable_matches": [],
+    "capabilities": {
+      "device_identity": [
+        "enterprise.deviceAttributes",
+        "getProfileUserInfo"
+      ]
+    },
+    "top_domains": []
+  },
+  {
+    "slug": "lockdown_ap_classroom",
+    "id": "djpknfecbncogekjnjppojlaipeobkmo",
+    "name": "LockDown Browser: AP Classroom Edition",
+    "version": "0.4.79",
+    "manifest_version": 3,
+    "category": "Exam Proctoring",
+    "analysis_status": "Basic Triage Complete",
+    "js_file_count": 20,
+    "js_bytes": 1641929,
+    "total_files": 299,
+    "total_bytes": 16344861,
+    "permissions": [
+      "system.display",
+      "history",
+      "cookies",
+      "storage",
+      "webNavigation",
+      "webRequest",
+      "tabs",
+      "activeTab",
+      "scripting",
+      "management",
+      "contentSettings",
+      "browsingData",
+      "declarativeNetRequestWithHostAccess",
+      "clipboardRead",
+      "clipboardWrite",
+      "wallpaper"
+    ],
+    "host_permissions": [
+      "http://*/*",
+      "https://*/*",
+      "<all_urls>"
+    ],
+    "content_scripts_count": 0,
+    "all_urls_access": true,
+    "has_oauth2": false,
+    "externally_connectable_matches": [],
+    "capabilities": {
+      "network_filtering": [
+        "webRequest",
+        "declarativeNetRequest",
+        "onBeforeRequest"
+      ],
+      "dom_injection": [
+        "chrome.scripting",
+        "executeScript",
+        "MutationObserver",
+        "onbeforeunload"
+      ],
+      "device_identity": [
+        "system.display"
+      ],
+      "lockdown_proctor": [
+        "clipboardRead",
+        "clipboardWrite",
+        "contentSettings",
+        "browsingData"
+      ]
+    },
+    "top_domains": [
+      "smc-service-cloud.respondus2.com",
+      "autolaunch.respondus2.com",
+      "d1hu9sl7n8ouk3.cloudfront.net",
+      "d1hvyp8wapcgir.cloudfront.net",
+      "d1yb8axa7jtm4t.cloudfront.net",
+      "d3gmpnnqf0pogw.cloudfront.net",
+      "d9unvfzorf0bo.cloudfront.net",
+      "downloads.respondus.com",
+      "studymate.com",
+      "us.i.posthog.com"
+    ]
+  },
+  {
+    "slug": "lockdown_browser",
+    "id": "fogjeanjfbiombghnmkmmophfeccjdki",
+    "name": "LockDown Browser",
+    "version": "0.4.93",
+    "manifest_version": 3,
+    "category": "Exam Proctoring",
+    "analysis_status": "Basic Triage Complete",
+    "js_file_count": 20,
+    "js_bytes": 1720101,
+    "total_files": 300,
+    "total_bytes": 16506672,
+    "permissions": [
+      "system.display",
+      "history",
+      "cookies",
+      "storage",
+      "webNavigation",
+      "webRequest",
+      "tabs",
+      "activeTab",
+      "scripting",
+      "management",
+      "contentSettings",
+      "browsingData",
+      "declarativeNetRequestWithHostAccess",
+      "clipboardRead",
+      "clipboardWrite",
+      "wallpaper"
+    ],
+    "host_permissions": [
+      "http://*/*",
+      "https://*/*",
+      "<all_urls>"
+    ],
+    "content_scripts_count": 0,
+    "all_urls_access": true,
+    "has_oauth2": false,
+    "externally_connectable_matches": [],
+    "capabilities": {
+      "network_filtering": [
+        "webRequest",
+        "declarativeNetRequest",
+        "onBeforeRequest"
+      ],
+      "dom_injection": [
+        "chrome.scripting",
+        "executeScript",
+        "MutationObserver",
+        "onbeforeunload"
+      ],
+      "device_identity": [
+        "system.display"
+      ],
+      "lockdown_proctor": [
+        "clipboardRead",
+        "clipboardWrite",
+        "contentSettings",
+        "browsingData"
+      ]
+    },
+    "top_domains": [
+      "smc-service-cloud.respondus2.com",
+      "downloads.respondus.com",
+      "autolaunch.respondus2.com",
+      "d1hu9sl7n8ouk3.cloudfront.net",
+      "d1hvyp8wapcgir.cloudfront.net",
+      "d1yb8axa7jtm4t.cloudfront.net",
+      "d3gmpnnqf0pogw.cloudfront.net",
+      "d9unvfzorf0bo.cloudfront.net",
+      "mylab.pearson.com",
+      "studymate.com"
+    ]
+  },
+  {
+    "slug": "proctorio",
+    "id": "fpmapakogndmenjcfoajifaaonnkpkei",
+    "name": "Secure Exam Proctor",
+    "version": "1.5.26163.72",
+    "manifest_version": 3,
+    "category": "Exam Proctoring",
+    "analysis_status": "Basic Triage Complete",
+    "js_file_count": 82,
+    "js_bytes": 39052556,
+    "total_files": 498,
+    "total_bytes": 68755288,
+    "permissions": [
+      "alarms",
+      "tabs",
+      "scripting",
+      "storage",
+      "unlimitedStorage",
+      "clipboardWrite",
+      "webRequest",
+      "declarativeNetRequest",
+      "webNavigation",
+      "management",
+      "browsingData",
+      "cookies",
+      "tts",
+      "geolocation",
+      "notifications",
+      "desktopCapture",
+      "proxy",
+      "system.cpu",
+      "system.memory",
+      "system.storage",
+      "system.display",
+      "downloads",
+      "power",
+      "tabCapture",
+      "privacy",
+      "offscreen",
+      "sidePanel"
+    ],
+    "host_permissions": [
+      "ws://*/*",
+      "wss://*/*",
+      "<all_urls>"
+    ],
+    "content_scripts_count": 0,
+    "all_urls_access": true,
+    "has_oauth2": false,
+    "externally_connectable_matches": [],
+    "capabilities": {
+      "screen_capture": [
+        "desktopCapture",
+        "tabCapture",
+        "captureVisibleTab",
+        "chooseDesktopMedia",
+        "getDisplayMedia"
+      ],
+      "webcam_mic": [
+        "mediaDevices",
+        "getUserMedia",
+        "enumerateDevices"
+      ],
+      "network_filtering": [
+        "webRequest",
+        "declarativeNetRequest",
+        "chrome.proxy",
+        "onBeforeRequest"
+      ],
+      "dom_injection": [
+        "chrome.scripting",
+        "executeScript",
+        "insertCSS",
+        "MutationObserver",
+        "onbeforeunload"
+      ],
+      "device_identity": [
+        "system.cpu",
+        "system.memory",
+        "system.display"
+      ],
+      "lockdown_proctor": [
+        "clipboardWrite",
+        "browsingData"
+      ]
+    },
+    "top_domains": [
+      "getproctorio.com",
+      "proctorio.com",
+      "cdn.proctorio.com",
+      "support.google.com",
+      "cdn.proctorio.net",
+      "3v.to",
+      "cdn.proctorauth.com",
+      "ecursos.claseejecutiva.cl",
+      "play.google.com",
+      "stagingamcat2.aspiringminds.in"
+    ]
+  },
+  {
+    "slug": "securly_filter_cws",
+    "id": "iheobagjkfklnlikgihanlhcddjoihkg",
+    "name": "Securly for Chromebooks",
+    "version": "3.0.7",
+    "manifest_version": 3,
+    "category": "Filtering & Monitoring",
+    "analysis_status": "Deep-Dive Complete",
+    "js_file_count": 17,
+    "js_bytes": 437753,
+    "total_files": 33,
+    "total_bytes": 639180,
+    "permissions": [
+      "webRequest",
+      "webRequestBlocking",
+      "identity",
+      "cookies",
+      "tabs",
+      "browsingData",
+      "identity.email",
+      "geolocation",
+      "idle",
+      "downloads",
+      "storage",
+      "scripting",
+      "declarativeNetRequest",
+      "declarativeNetRequestWithHostAccess",
+      "declarativeNetRequestFeedback",
+      "system.display",
+      "alarms",
+      "webNavigation",
+      "offscreen"
+    ],
+    "host_permissions": [
+      "*://*/",
+      "file://*"
+    ],
+    "content_scripts_count": 11,
+    "all_urls_access": true,
+    "has_oauth2": true,
+    "externally_connectable_matches": [],
+    "capabilities": {
+      "network_filtering": [
+        "webRequest",
+        "declarativeNetRequest",
+        "webRequestBlocking",
+        "onBeforeRequest"
+      ],
+      "dom_injection": [
+        "MutationObserver",
+        "executeScript",
+        "chrome.scripting"
+      ],
+      "ai_monitoring": [
+        "gemini.google.com"
+      ],
+      "docs_youtube": [
+        "youtube.com",
+        "docs.google.com"
+      ],
+      "device_identity": [
+        "system.display",
+        "getProfileUserInfo"
+      ],
+      "lockdown_proctor": [
+        "browsingData"
+      ]
+    },
+    "top_domains": [
+      "www.securly.com",
+      "cdn1.securly.com",
+      "www.youtube.com",
+      "www.youtube-nocookie.com",
+      "ctiru.testfiltering.com",
+      "docs.google.com",
+      "drive.google.com",
+      "imagedelivery.net",
+      "iwf.testfiltering.com",
+      "mail.google.com"
+    ]
+  },
+  {
+    "slug": "smoothwall_cloud",
+    "id": "jbldkhfglmgeihlcaeliadhipokhocnm",
+    "name": "Smoothwall Cloud Filter",
+    "version": "3.2.7",
+    "manifest_version": 3,
+    "category": "Filtering & Monitoring",
+    "analysis_status": "Basic Triage Complete",
+    "js_file_count": 8,
+    "js_bytes": 1848919,
+    "total_files": 51,
+    "total_bytes": 8816568,
+    "permissions": [
+      "alarms",
+      "webRequest",
+      "webRequestBlocking",
+      "tabs",
+      "identity",
+      "identity.email",
+      "storage",
+      "unlimitedStorage",
+      "nativeMessaging",
+      "system.memory",
+      "scripting",
+      "enterprise.deviceAttributes",
+      "gcm",
+      "offscreen",
+      "management"
+    ],
+    "host_permissions": [
+      "*://*/*"
+    ],
+    "content_scripts_count": 1,
+    "all_urls_access": false,
+    "has_oauth2": false,
+    "externally_connectable_matches": [],
+    "capabilities": {
+      "screen_capture": [
+        "captureVisibleTab",
+        "desktopCapture",
+        "chooseDesktopMedia",
+        "tabCapture"
+      ],
+      "network_filtering": [
+        "webRequest",
+        "webRequestBlocking",
+        "onBeforeRequest",
+        "declarativeNetRequest",
+        "chrome.proxy"
+      ],
+      "dom_injection": [
+        "MutationObserver",
+        "chrome.scripting",
+        "executeScript",
+        "insertCSS"
+      ],
+      "docs_youtube": [
+        "youtube.com"
+      ],
+      "device_identity": [
+        "enterprise.deviceAttributes",
+        "nativeMessaging",
+        "system.memory",
+        "enterprise.platformKeys",
+        "getProfileUserInfo",
+        "getAuthToken",
+        "system.cpu",
+        "system.display"
+      ],
+      "lockdown_proctor": [
+        "contentSettings",
+        "chrome.debugger",
+        "browsingData"
+      ]
+    },
+    "top_domains": [
+      "dc.services.visualstudio.com",
+      "www.youtube.com",
+      "breeze.aimon.applicationinsights.io",
+      "dc-int.services.visualstudio.com",
+      "firebase.google.com",
+      "securetoken.google.com",
+      "uksouth-0.in.applicationinsights.azure.com",
+      "uksouth.livediagnostics.monitor.azure.com"
+    ]
+  }
+]

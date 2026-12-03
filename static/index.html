@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GoGuardian Explained — What School Chromebooks Track</title>
+  <title>Student Tracking Explained — What School Chromebooks &amp; Extensions Track</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
@@ -11,19 +11,20 @@
     <div class="topbar-inner">
       <a class="brand" href="/">
         <div>
-          <span class="brand-title">GoGuardian Explained</span>
-          <span class="brand-sub">What school browser monitoring sees and controls</span>
+          <span class="brand-title">Student Tracking Explained</span>
+          <span class="brand-sub">What school monitoring, filtering &amp; proctoring extensions see and control</span>
         </div>
       </a>
       <div class="topbar-right">
         <nav class="nav" aria-label="Documentation sections">
           <a href="/">Overview</a>
+          <a href="/extensions">All Extensions</a>
           <a href="/telemetry">Screens &amp; Privacy</a>
           <a href="/ai-and-docs">AI &amp; Docs</a>
           <a href="/filtering">Filtering</a>
           <a href="/teacher-control">Teacher Control</a>
           <a href="/methodology">How We Know</a>
-          <a href="/scripts">22 Scripts</a>
+          <a href="/scripts">GG Scripts</a>
         </nav>
         <div class="mode-switch" role="group" aria-label="Reading mode">
           <button type="button" data-mode="simple" class="active" aria-pressed="true">Simple</button>
@@ -35,11 +36,15 @@
 
   <main class="container">
     <section class="hero">
-      <h1>What GoGuardian Tracks on School Chromebooks</h1>
+      <h1>What School Browser Extensions Track on Student Devices</h1>
       <p>
-        GoGuardian is a monitoring and filtering extension installed on millions of school-issued
-        Chromebooks and student Chrome profiles. This independent guide explains in plain English
-        what it actually watches, what teachers can do remotely, and where sensitive data like form inputs or camera previews can be captured.
+        School-issued Chromebooks and managed student Chrome profiles routinely run enterprise
+        extensions for web filtering, student safety alerts, classroom management, and exam
+        proctoring. This independent guide documents what these tools actually watch, control, and
+        transmit—starting with a complete deep-dive of <strong>GoGuardian</strong> (<code>v4.1.249</code>)
+        and expanding across <strong><a href="/extensions">23 triaged school extensions</a></strong>
+        (Securly, Lightspeed, Blocksi, Smoothwall, Bark, Dyknow, Impero, LanSchool, Proctorio,
+        Honorlock, LockDown Browser, and more).
       </p>
       <p id="mode-hint" class="muted" style="margin-top:0.55rem;font-size:0.86rem;">
         Simple view active: plain-English summary for parents and students. Switch to Advanced for code-level proof.
@@ -73,10 +78,11 @@
     </section>
 
     <section class="card">
-      <h2>What Parents &amp; Students Should Know First</h2>
+      <h2>Case Study 1: GoGuardian (<code>v4.1.249</code> Deep-Dive)</h2>
       <p class="muted">
-        Most families assume school software just blocks bad websites. Static inspection of the
-        GoGuardian extension (<code>v4.1.246</code>) shows it does significantly more:
+        Most families assume school software just blocks bad websites. Static inspection of
+        GoGuardian (and initial triage of 22 peer extensions in <a href="/extensions">All Extensions</a>)
+        shows student monitoring agents do significantly more:
       </p>
 
       <div class="plain-list">
@@ -302,7 +308,11 @@
           <p class="muted">Plain-English summary plus the complete offline ChromeOS Flex decryption &amp; forensic pipeline.</p>
         </div>
         <div>
-          <h3><a href="/scripts">6. All 22 Scripts &amp; IPC &rarr;</a></h3>
+          <h3><a href="/extensions">0. All 23 Extensions (Triage) &rarr;</a></h3>
+          <p class="muted">Compare Securly, Lightspeed, Blocksi, Smoothwall, Bark, Dyknow, Impero, Proctorio, Honorlock &amp; more.</p>
+        </div>
+        <div>
+          <h3><a href="/scripts">6. GoGuardian Scripts &amp; IPC &rarr;</a></h3>
           <p class="muted">Searchable reference table of every GoGuardian page script (<code>1.js</code>–<code>22.js</code>) and internal message channel.</p>
         </div>
       </div>
